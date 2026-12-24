@@ -4,7 +4,6 @@ import 'package:death_by_slides/game/components/arena_floor.dart';
 import 'package:death_by_slides/game/components/player.dart';
 import 'package:death_by_slides/game/components/result_panel.dart';
 import 'package:death_by_slides/game/death_by_slides_game.dart';
-import 'package:death_by_slides/game/levels.dart';
 import 'package:death_by_slides/game/pages/arena_page.dart';
 import 'package:death_by_slides/game/save/save_data.dart';
 import 'package:death_by_slides/game/save/save_store.dart';
@@ -46,10 +45,6 @@ Vector2 _worstStart(SlideTransition transition, Vector2 arena) =>
     };
 
 void main() {
-  test('it is the last slide of the deck', () {
-    expect(kLevels.last.number, _level);
-  });
-
   test('throws slower than the grace window', () {
     expect(AutoAdvanceBoss.fireInterval, greaterThan(Player.invulnerableFor));
   });
@@ -197,7 +192,7 @@ void main() {
     );
 
     testWithGame<DeathBySlidesGame>(
-      'stopped: a plain slide, nothing in the air, and the show ends',
+      'stopped: a plain slide, nothing in the air, and the slide is won',
       _game,
       (game) async {
         final (arena, boss) = await _open(game);
@@ -212,7 +207,7 @@ void main() {
         advance(game, 0.6);
         await game.ready();
         expect(arena.isResolved, isTrue);
-        expect(arena.children.whereType<ResultPanel>(), isEmpty);
+        expect(arena.children.whereType<ResultPanel>().single.won, isTrue);
       },
     );
 

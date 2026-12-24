@@ -531,6 +531,50 @@ def sharing_stopped() -> np.ndarray:
     return mix(d, *notes, (0.75, door))
 
 
+def presenter_hit() -> np.ndarray:
+    """Presenter View knocked: a knuckle on the back of a monitor."""
+    d = 0.12
+    t = t_axis(d)
+    return (np.sin(2 * np.pi * 340 * t) + 0.6 * np.sin(2 * np.pi * 1230 * t)) * env(d, 0.0008, 0.08)
+
+
+def note_lost() -> np.ndarray:
+    """A page of notes torn off."""
+    d = 0.35
+    rip = highpass(noise(0.28), 1500) * env(0.28, 0.02, 0.26)
+    return mix(d, (0, rip * (0.6 + 0.4 * np.sign(np.sin(2 * np.pi * 38 * t_axis(0.28)))))) + mix(d, (0.2, pluck(hz("G", 5), 0.15)))
+
+
+def notes_warning() -> np.ndarray:
+    """The notes about to scroll: a throat politely cleared, twice."""
+    d = 0.6
+    hem = lowpass(np.sign(np.sin(sweep(170, 130, 0.16))), 700) * env(0.16, 0.02, 0.18)
+    return mix(d, (0, hem), (0.24, hem * 1.2))
+
+
+def swap_warning() -> np.ndarray:
+    """The displays about to swap: a tone passed from one side to the other."""
+    d = 0.9
+    low, high = (pluck(hz(n, 5), 0.22, 2) for n in ("C", "G"))
+    return mix(d, (0, low), (0.2, high), (0.4, low), (0.6, high))
+
+
+def displays_swapped() -> np.ndarray:
+    """Swapped: a relay clunk, and a screen humming awake."""
+    d = 0.5
+    clunk = np.sin(sweep(320, 110, 0.09)) * env(0.09, 0.001, 0.08)
+    hum = np.sin(sweep(200, 1100, 0.3, 1.6)) * env(0.3, 0.05, 0.3) * 0.4
+    return mix(d, (0, clunk), (0.1, hum))
+
+
+def presenter_closed() -> np.ndarray:
+    """Closed for good: the screen folds away into one last, private chord."""
+    d = 1.5
+    fold = np.sin(sweep(1200, 80, 0.5, 0.5)) * env(0.5, 0.005, 0.5) * 0.8
+    final = [(0.5 + i * 0.07, pluck(f, 0.8, 1.5) * 0.6) for i, f in enumerate(chord("G", "maj", 4))]
+    return mix(d, (0, fold), *final)
+
+
 # --- Music -------------------------------------------------------------------
 
 NOTE = {n: i for i, n in enumerate("C C# D D# E F F# G G# A A# B".split())}
@@ -714,6 +758,12 @@ def main() -> None:
         "lock_closed.wav": lock_closed,
         "editor_left.wav": editor_left,
         "sharing_stopped.wav": sharing_stopped,
+        "presenter_hit.wav": presenter_hit,
+        "note_lost.wav": note_lost,
+        "notes_warning.wav": notes_warning,
+        "swap_warning.wav": swap_warning,
+        "displays_swapped.wav": displays_swapped,
+        "presenter_closed.wav": presenter_closed,
     }
     for name, build in on_stage.items():
         write(name, build())

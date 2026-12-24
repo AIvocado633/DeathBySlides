@@ -66,6 +66,12 @@ to their makers and are not used here.
 | `lock_closed.wav` | That part locked | `tool/make_sounds.py` | CC0 1.0 |
 | `editor_left.wav` | An editor leaving | `tool/make_sounds.py` | CC0 1.0 |
 | `sharing_stopped.wav` | Sharing switched off | `tool/make_sounds.py` | CC0 1.0 |
+| `presenter_hit.wav` | Presenter View knocked | `tool/make_sounds.py` | CC0 1.0 |
+| `note_lost.wav` | A speaker note torn off | `tool/make_sounds.py` | CC0 1.0 |
+| `notes_warning.wav` | The notes about to scroll | `tool/make_sounds.py` | CC0 1.0 |
+| `swap_warning.wav` | The displays about to swap | `tool/make_sounds.py` | CC0 1.0 |
+| `displays_swapped.wav` | The displays swapped | `tool/make_sounds.py` | CC0 1.0 |
+| `presenter_closed.wav` | Presenter View closed | `tool/make_sounds.py` | CC0 1.0 |
 | `key_click.wav` | A story caption typing itself out | `tool/make_sounds.py` | CC0 1.0 |
 | `menu_loop.wav` | Menu music: hold music for a template | `tool/make_sounds.py` | CC0 1.0 |
 | `fight_loop.wav` | Fight music: the same template, at a deadline | `tool/make_sounds.py` | CC0 1.0 |

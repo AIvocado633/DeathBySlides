@@ -32,6 +32,14 @@ enum PlayerFeature {
 /// how a feature constrains the player's movement.
 typedef PositionFilter = Vector2 Function(Vector2 intended, Vector2 bodySize);
 
+/// Where a bullet point fired at `from` along `direction` really leaves, and
+/// which way: how a feature has the player shoot from somewhere else.
+typedef ShotSource =
+    ({Vector2 from, Vector2 direction}) Function(
+      Vector2 from,
+      Vector2 direction,
+    );
+
 /// Builds the feature a slide is fought against, from what the arena hands it.
 typedef BossBuilder = Boss Function(BossContext context);
 
@@ -50,6 +58,7 @@ class BossContext {
     this.setPlayerFeature = _keepPlayerFeature,
     this.carryPlayer = _leavePlayer,
     this.playerRadius = _noRadius,
+    this.setPlayerShotSource = _keepShotSource,
   });
 
   /// The size of the floor the fight happens on. Bosses work in arena-local
@@ -99,6 +108,12 @@ class BossContext {
   final double Function() playerRadius;
 
   static double _noRadius() => 0;
+
+  /// Has the player's bullet points leave from somewhere else, or from the
+  /// player again with null.
+  final void Function(ShotSource? source) setPlayerShotSource;
+
+  static void _keepShotSource(ShotSource? source) {}
 }
 
 /// A slide-editor feature, standing between the player and the end of the deck.

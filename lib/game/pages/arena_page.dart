@@ -141,6 +141,7 @@ class ArenaPage extends SlidePage {
             player.setFeature(feature, on: on),
         carryPlayer: (offset) => player.carry(offset),
         playerRadius: () => player.scaledSize.x / 2,
+        setPlayerShotSource: (source) => player.shotSource = source,
       ),
     );
     player.exit = boss.playerExit;

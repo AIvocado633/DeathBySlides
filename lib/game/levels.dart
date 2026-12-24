@@ -6,6 +6,7 @@ import 'combat/diagram_wizard_boss.dart';
 import 'combat/embedded_video_boss.dart';
 import 'combat/legacy_format_boss.dart';
 import 'combat/master_template_boss.dart';
+import 'combat/presenter_view_boss.dart';
 import 'combat/shared_deck_boss.dart';
 import 'combat/snap_to_grid_boss.dart';
 
@@ -122,5 +123,13 @@ const List<LevelDefinition> kLevels = [
     winLine: 'The deck has stopped. The floor is yours.',
     lossLine: 'The deck went on without you.',
     buildBoss: AutoAdvanceBoss.new,
+  ),
+  LevelDefinition(
+    number: 10,
+    boss: 'Presenter View',
+    tagline: 'On the wrong screen',
+    winLine: 'The notes are yours alone again.',
+    lossLine: 'The audience has read your notes. All of them.',
+    buildBoss: PresenterViewBoss.new,
   ),
 ];

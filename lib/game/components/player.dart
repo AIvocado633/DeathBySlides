@@ -8,7 +8,7 @@ import 'package:flutter/animation.dart';
 import 'package:flutter/services.dart';
 
 import '../audio/game_audio.dart';
-import '../combat/boss.dart' show PlayerExit, PlayerFeature, PositionFilter;
+import '../combat/boss.dart' show PlayerExit, PlayerFeature, PositionFilter, ShotSource;
 import '../combat/health.dart';
 import '../combat/pep_talk.dart';
 import '../combat/impact.dart';
@@ -364,15 +364,22 @@ class Player extends PositionComponent
   /// its `BossContext`; shots already in flight are its to convert.
   ShotRules shotRules = ShotRules.standard;
 
+  /// Where bullet points leave from instead of the player, for a feature that
+  /// has it shoot from somewhere else. Null for the player itself.
+  ShotSource? shotSource;
+
   /// Sends a bullet point along [aimDirection]. Public so the fight can be
   /// driven from tests without synthesising input.
   void fire() {
     audio.play(Cue.bulletPoint);
     onFired?.call();
+    final (:from, :direction) =
+        shotSource?.call(position.clone(), _aim.clone()) ??
+        (from: position.clone(), direction: _aim);
     parent?.add(
       BulletPoint(
-        position: position.clone(),
-        velocity: _aim * BulletPoint.speed,
+        position: from,
+        velocity: direction * BulletPoint.speed,
       )..applyRules(shotRules),
     );
   }
