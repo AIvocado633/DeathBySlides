@@ -119,7 +119,7 @@ void main() {
       );
       expect(
         MainMenuPage.footerLine(kLevels.length),
-        startsWith('Nine features'),
+        startsWith('Ten features'),
         reason: 'a fresh deck is still counted in words',
       );
       expect(

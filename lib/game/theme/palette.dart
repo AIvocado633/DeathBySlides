@@ -64,6 +64,7 @@ abstract final class Palette {
   static const embeddedVideoDark = Color(0xFF1F6E3F);
   static const sharedDeck = Color(0xFF1E9BD1);
   static const sharedDeckDark = Color(0xFF136A91);
+  static const presenterView = Color(0xFFB4D44A);
   static const autoAdvance = Color(0xFFE0662F);
 
   /// The Legacy Format: a 2003-era window, in the few colours it can save.

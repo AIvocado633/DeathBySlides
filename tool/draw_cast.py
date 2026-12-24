@@ -61,6 +61,8 @@ STEEL_DARK = "8A90A0"
 NAVY = "1E2638"
 VIDEO = "2E9E5B"
 VIDEO_DARK = "1F6E3F"
+PRESENTER = "B4D44A"
+PRESENTER_DARK = "6B8420"
 SHARED = "1E9BD1"
 SHARED_DARK = "136A91"
 ADVANCE = "E0662F"
@@ -483,6 +485,31 @@ def auto_advance(state, frame):
     return floor + pose
 
 
+def presenter_view(state, frame):
+    """A monitor in two minds: one eye on the slide, one on the notes."""
+    look, _ = expression(state, frame)
+    # The notes scroll while it idles.
+    scroll = (frame % 8) * 3 if state == "idle" else 0
+    pose = [
+        rect(256, 414, 50, 60, STEEL, STEEL_DARK, OUTLINE * 0.75),
+        rounded(256, 446, 170, 30, STEEL, STEEL_DARK, 0.5, OUTLINE * 0.75),
+        rounded(256, 262, 372, 262, PRESENTER, PRESENTER_DARK, 0.12),
+        rect(174, 262, 152, 206, SLIDE),
+        rect(338, 262, 152, 206, "E4EFB4"),
+        Line(256, 156, 256, 368, PRESENTER_DARK, OUTLINE * 0.75),
+        *eyes(256, 226, 78, 36, look),
+        rect(174, 312, 96, 16, SHARED),
+        rect(158, 340, 64, 10, STEEL_DARK),
+        *[rect(338 - (i % 2) * 14, 300 + i * 22 - scroll * 0.5, 104 - (i % 2) * 28, 9, PRESENTER_DARK) for i in range(3)],
+    ]
+    floor = [shadow(256, 466, 300)]
+    if state == "hit":
+        return hit_pose(pose, frame, floor)
+    if state == "die":
+        return moved(die_pose(pose, frame, floor), -[0, 22, 50][frame], 0)
+    return floor + pose
+
+
 # Idle runs 16 frames at the game's 0.14 s a frame, so the blink comes
 # every two seconds or so rather than every one.
 FRAMES = {"idle": 16, "walk": 4, "hit": 2, "die": 3, "cheer": 2}
@@ -496,6 +523,7 @@ CAST = {
     "embedded_video": (embedded_video, ["idle", "hit", "die"]),
     "shared_deck": (shared_deck, ["idle", "hit", "die"]),
     "auto_advance": (auto_advance, ["idle", "hit", "die"]),
+    "presenter_view": (presenter_view, ["idle", "hit", "die"]),
 }
 
 

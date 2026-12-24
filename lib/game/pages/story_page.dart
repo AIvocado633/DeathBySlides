@@ -19,7 +19,7 @@ import 'cutscene_page.dart';
 /// The story between two slides: the same night, a little later each time.
 ///
 /// Scene [after] plays once slide [after] is won, on the way into the next
-/// one. From scene 6 on the presenter is on stage, and scene 9 comes before the
+/// one. From scene 6 on the presenter is on stage, and scene 10 comes before the
 /// end of the show. Each shows the clock moving on, the beaten feature gone, and the
 /// next one turning up.
 class StoryPage extends CutscenePage {
@@ -40,6 +40,7 @@ class StoryPage extends CutscenePage {
     7: (clock: '9:06 AM', opening: '9:06 AM. The video is over.'),
     8: (clock: '9:13 AM', opening: '9:13 AM. Everybody has left the file.'),
     9: (clock: '9:20 AM', opening: '9:20 AM. The deck has stopped.'),
+    10: (clock: '9:31 AM', opening: '9:31 AM. The right screen, at last.'),
   };
 
   static const double sceneLength = 8.5;
@@ -65,6 +66,7 @@ class StoryPage extends CutscenePage {
     Cue.lockClosed,
     Cue.advanceSlide,
     Cue.advanceWarning,
+    Cue.displaysSwapped,
     Cue.applause,
   ];
 
@@ -103,6 +105,8 @@ class StoryPage extends CutscenePage {
         _sharedDeckArrives();
       case 8:
         _autoAdvanceArrives();
+      case 9:
+        _presenterViewArrives();
       default:
         _theEnd();
     }
@@ -327,7 +331,28 @@ class StoryPage extends CutscenePage {
     });
   }
 
-  /// After Auto-Advance: the rest of the talk, and the applause.
+  /// After Auto-Advance: the audience gets to read along.
+  void _presenterViewArrives() {
+    final presenter = _onStage(x: kSlideWidth / 2);
+    final wall = _Projection(9);
+    at(0, () => add(wall));
+    at(2.2, () => say('“Sales have never been better.”'));
+    at(4, () {
+      game.audio.play(Cue.displaysSwapped);
+      wall.notes = const [
+        'NOTES (private)',
+        'Smile here.',
+        'Do not mention sales.',
+        'If asked: cough.',
+      ];
+    });
+    at(5.6, () {
+      say('Everybody could read the notes.');
+      _interrupt(presenter, 'presenter_view', Palette.presenterView);
+    });
+  }
+
+  /// After Presenter View: the rest of the talk, and the applause.
   void _theEnd() {
     final presenter = _onStage(x: kSlideWidth / 2);
     at(2.4, () => say('The presenter does the rest by heart.'));
@@ -416,12 +441,27 @@ class _Projection extends PositionComponent {
   /// Who else is in the file, and what each is pointing at.
   final List<({Offset tip, Editor editor})> cursors = [];
 
+  /// Speaker notes shown in place of the slide, once it is the wrong screen.
+  List<String> notes = const [];
+
   final Paint _surface = Paint()..color = Palette.slide;
   final Paint _title = Paint()..color = Palette.brand;
   final Paint _line = Paint()..color = Palette.placeholderStroke;
 
   @override
   void render(Canvas canvas) {
+    if (notes.isNotEmpty) {
+      canvas.drawRect(size.toRect(), _surface);
+      for (final (i, line) in notes.indexed) {
+        (i == 0 ? SlideText.timing : SlideText.dialogText).render(
+          canvas,
+          line,
+          Vector2(22, 32.0 + i * 34),
+          anchor: Anchor.centerLeft,
+        );
+      }
+      return;
+    }
     canvas
       ..drawRect(size.toRect(), _surface)
       ..drawRect(Rect.fromLTWH(22, 24, 120.0 + slide % 3 * 40, 16), _title);

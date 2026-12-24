@@ -130,6 +130,24 @@ enum Cue {
   /// The deck stopped for good.
   advanceStopped('advance_stopped.wav', length: 1.5, maxVoices: 1),
 
+  /// Presenter View knocked.
+  presenterHit('presenter_hit.wav', length: 0.12, maxVoices: 3),
+
+  /// One speaker note fewer.
+  noteLost('note_lost.wav', length: 0.35, maxVoices: 1),
+
+  /// The notes about to scroll.
+  notesWarning('notes_warning.wav', length: 0.6, maxVoices: 1),
+
+  /// The displays about to swap.
+  swapWarning('swap_warning.wav', length: 0.9, maxVoices: 1),
+
+  /// The displays swapped.
+  displaysSwapped('displays_swapped.wav', length: 0.5, maxVoices: 1),
+
+  /// Presenter View closed for good.
+  presenterClosed('presenter_closed.wav', length: 1.5, maxVoices: 1),
+
   /// A page's fly-in entrances. Several things fly in at once, so it plays
   /// once per page rather than once per thing.
   whoosh('whoosh.wav', length: 0.42, maxVoices: 1),
