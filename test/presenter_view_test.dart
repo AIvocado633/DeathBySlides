@@ -212,18 +212,6 @@ void main() {
     );
 
     testWithGame<DeathBySlidesGame>(
-      'its health text is the notes alone, without its name',
-      _game,
-      (game) async {
-        final (arena, _) = await _open(game);
-        final texts = arena.children.whereType<TextComponent>().map(
-          (t) => t.text,
-        );
-        expect(texts, contains('12 notes left'));
-      },
-    );
-
-    testWithGame<DeathBySlidesGame>(
       'its health is its notes, and it swaps sooner from halfway on',
       _game,
       (game) async {

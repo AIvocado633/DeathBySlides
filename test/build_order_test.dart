@@ -133,7 +133,7 @@ void main() {
       (game) async {
         final (arena, boss) = await _open(game);
 
-        expect(boss.readout, '17 animations');
+        expect(boss.readout, '17 effects');
         expect(boss.tags, hasLength(17));
         expect(boss.tags.map((tag) => tag.number).toSet(), {
           for (var i = 1; i <= 17; i++) i,
@@ -175,7 +175,7 @@ void main() {
           );
         }
 
-        expect(boss.readout, '16 animations');
+        expect(boss.readout, '16 effects');
         expect(boss.queue.steps.map((s) => s.id), isNot(contains(tag.step.id)));
       },
     );
@@ -209,7 +209,7 @@ void main() {
         final (arena, boss) = await _open(game);
 
         boss.takeHit(boss.totalHits);
-        expect(boss.readout, '0 animations');
+        expect(boss.readout, '0 effects');
         expect(boss.isDefeated, isTrue);
 
         advance(game, 0.6);

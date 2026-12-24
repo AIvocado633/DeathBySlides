@@ -81,7 +81,7 @@ class BuildOrderBoss extends Boss implements BuildStage {
 
   @override
   String get readout =>
-      queue.length == 1 ? '1 animation' : '${queue.length} animations';
+      queue.length == 1 ? '1 effect' : '${queue.length} effects';
 
   @override
   bool get isDefeated => _defeated;
@@ -419,7 +419,7 @@ class BuildTag extends PositionComponent
     audio.play(Cue.buildStepDeleted);
     final board = parent?.parent;
     if (board != null) {
-      Impact.damage(board, position - Vector2(0, size.y / 2), '−1 animation');
+      Impact.damage(board, position - Vector2(0, size.y / 2), '−1 effect');
     }
     onDeleted(this);
     add(

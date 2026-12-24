@@ -147,10 +147,6 @@ class PresenterViewBoss extends Boss with BulletTarget {
     final count => '$count notes left',
   };
 
-  /// The mirror image stands right behind it, so it has to stay short.
-  @override
-  bool get isNamedInReadout => false;
-
   @override
   bool get isDefeated => _hitsLeft == 0;
 
