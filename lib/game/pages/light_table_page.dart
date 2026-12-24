@@ -19,15 +19,15 @@ import '../theme/slide_text.dart';
 
 /// Level select, dressed as the editor's light table: every slide at once.
 class LightTablePage extends SlidePage {
-  static const double _thumbWidth = 280;
-  static const double _thumbHeight = 158;
-  static const double _gapX = 40;
+  static const double _thumbWidth = 208;
+  static const double _thumbHeight = 117;
+  static const double _gapX = 20;
 
   /// Room for a row's two caption lines and the next row's slide numbers,
   /// which sit above their thumbnails.
   static const double _gapY = 106;
-  static const int _columns = 3;
-  static const double _gridTop = 190;
+  static const int _columns = 5;
+  static const double _gridTop = 200;
 
   @override
   Future<void> onLoad() async {
@@ -239,13 +239,18 @@ class SlideThumbnail extends PositionComponent
 
     // A miniature of the slide's content: a title bar and two bullet lines.
     final bullet = _isLocked ? _lockedBulletPaint : _bulletPaint;
-    canvas.drawRect(Rect.fromLTWH(22, 26, 150, 14), bullet);
+    final unit = width / 260;
+    canvas
+      ..save()
+      ..scale(unit)
+      ..drawRect(Rect.fromLTWH(22, 26, 150, 14), bullet);
     for (var i = 0; i < 3; i++) {
       canvas.drawRect(
         Rect.fromLTWH(22, 66.0 + i * 22, 210 - i * 34, 8),
         _linePaint,
       );
     }
+    canvas.restore();
 
     // The slide number sits above the thumbnail, centred on y = -21.
     switch (_state) {
@@ -256,7 +261,7 @@ class SlideThumbnail extends PositionComponent
         );
       case SlideState.locked:
         canvas.drawPath(
-          boltPath(Offset(width - 46, height - 42), 40),
+          boltPath(Offset(width - 37, height - 34), 32),
           _lockedBulletPaint,
         );
       case SlideState.notBuilt:

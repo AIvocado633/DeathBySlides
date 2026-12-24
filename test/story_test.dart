@@ -165,19 +165,20 @@ void main() {
     );
 
     testWithGame<DeathBySlidesGame>(
-      'the last win plays the morning before the end of the show',
+      'the last win plays the last scene before the end of the show',
       () => _game(
-        beaten: {for (final l in kLevels) l.number}..remove(6),
-        seen: {1, 2, 3, 4, 5},
+        beaten: {for (final l in kLevels) l.number}..remove(kLevels.last.number),
+        seen: {for (final l in kLevels) l.number}..remove(kLevels.last.number),
       ),
       (game) async {
-        game.presentSlide(6);
+        final last = kLevels.last.number;
+        game.presentSlide(last);
         await _settle(game);
         final arena = _page<ArenaPage>(game);
         arena.boss.takeHit(arena.boss.totalHits);
         advance(game, 0.6 + ArenaPage.endOfShowDelay + 0.05);
         await _settle(game);
-        expect(_route(game), Routes.storyAfter(6));
+        expect(_route(game), Routes.storyAfter(last));
 
         final captions = await _watch(game, StoryPage.sceneLength + 0.5);
         expect(captions, contains('And the slides, for once, behave.'));

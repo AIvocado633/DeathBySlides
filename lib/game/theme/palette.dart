@@ -60,6 +60,11 @@ abstract final class Palette {
   static const buildOrderDark = Color(0xFF2A52A3);
   static const snapToGrid = Color(0xFFD14FA8);
   static const snapToGridDark = Color(0xFF9C3480);
+  static const embeddedVideo = Color(0xFF2E9E5B);
+  static const embeddedVideoDark = Color(0xFF1F6E3F);
+  static const sharedDeck = Color(0xFF1E9BD1);
+  static const sharedDeckDark = Color(0xFF136A91);
+  static const autoAdvance = Color(0xFFE0662F);
 
   /// The Legacy Format: a 2003-era window, in the few colours it can save.
   /// Title bars fade from [legacyTitle] to [legacyTitleFade].

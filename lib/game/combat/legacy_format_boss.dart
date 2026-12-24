@@ -47,7 +47,8 @@ enum LegacyStage {
   final int hits;
 }
 
-/// The sixth and final boss: a deck last saved in 2003.
+/// The sixth boss, and the last before the presentation: a deck last saved in
+/// 2003.
 ///
 /// The final exam. It reruns the earlier fights in lower fidelity, one
 /// [LegacyStage] at a time: Shrink-to-Fit throwing in eight directions only,

@@ -48,6 +48,8 @@ class BossContext {
     this.setPlayerPositionFilter = _keepPlayerMoving,
     this.strikePlayer = _missPlayer,
     this.setPlayerFeature = _keepPlayerFeature,
+    this.carryPlayer = _leavePlayer,
+    this.playerRadius = _noRadius,
   });
 
   /// The size of the floor the fight happens on. Bosses work in arena-local
@@ -85,6 +87,18 @@ class BossContext {
   setPlayerFeature;
 
   static void _keepPlayerFeature(PlayerFeature feature, {required bool on}) {}
+
+  /// Moves the player by an offset, on top of its own walking and never out
+  /// of the arena, for a feature that moves the board under it.
+  final void Function(Vector2 offset) carryPlayer;
+
+  static void _leavePlayer(Vector2 offset) {}
+
+  /// How big the player is just now, for a feature that hits an area rather
+  /// than throwing something.
+  final double Function() playerRadius;
+
+  static double _noRadius() => 0;
 }
 
 /// A slide-editor feature, standing between the player and the end of the deck.

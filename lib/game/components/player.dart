@@ -334,6 +334,23 @@ class Player extends PositionComponent
     }
   }
 
+  /// Moves the player by [offset] without it walking: the floor moving under
+  /// it. It stays inside the arena, and a [positionFilter] still applies.
+  void carry(Vector2 offset) {
+    if (health.isDead) {
+      return;
+    }
+    final filter = _positionFilter;
+    final moved = (filter == null ? position : _intended)..add(offset);
+    final floor = parent;
+    if (floor is ArenaFloor) {
+      floor.clampInside(moved, scaledSize);
+    }
+    if (filter != null) {
+      position.setFrom(filter(_intended, scaledSize));
+    }
+  }
+
   void _shoot(double dt) {
     _sinceLastShot += dt;
     if (!(_aiming || _spaceHeld) || _sinceLastShot < _fireCooldown) {

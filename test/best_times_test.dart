@@ -188,7 +188,7 @@ void main() {
         };
         expect(thumbnails[1]!.timeText, '00:37');
         expect(thumbnails[2]!.timeText, '01:01 (Pep Talk)');
-        for (final slide in [3, 4, 5, 6]) {
+        for (final slide in thumbnails.keys.where((n) => n > 2)) {
           expect(thumbnails[slide]!.timeText, isEmpty, reason: 'slide $slide');
         }
       },
@@ -234,9 +234,10 @@ void main() {
         final texts = game.descendants().whereType<TextComponent>().map(
           (t) => t.text,
         );
-        expect(texts, contains('Slide 6 · Slide time 00:45 · New best'));
-        // Five slides at 30 s and this run's 45.5 s.
-        expect(texts, contains('Whole deck rehearsed in 03:15'));
+        expect(texts, contains('Slide ${kLevels.last.number} · Slide time 00:45 · New best'));
+        // Every other slide at 30 s, and this run's 45.5 s.
+        final deck = SlideTime(30.0 * (kLevels.length - 1) + 45.5);
+        expect(texts, contains('Whole deck rehearsed in ${deck.label}'));
       },
     );
 
@@ -256,8 +257,8 @@ void main() {
           },
         ),
       )!;
-      expect(all.seconds, 60);
-      expect(all.label, '01:00 (Pep Talk)');
+      expect(all.seconds, 10 * kLevels.length);
+      expect(all.label, endsWith('(Pep Talk)'));
     });
   });
 

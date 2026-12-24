@@ -1,9 +1,12 @@
+import 'combat/auto_advance_boss.dart';
 import 'combat/shrink_to_fit_boss.dart';
 import 'combat/boss.dart';
 import 'combat/build_order_boss.dart';
 import 'combat/diagram_wizard_boss.dart';
+import 'combat/embedded_video_boss.dart';
 import 'combat/legacy_format_boss.dart';
 import 'combat/master_template_boss.dart';
+import 'combat/shared_deck_boss.dart';
 import 'combat/snap_to_grid_boss.dart';
 
 /// The deck the player has to get through.
@@ -95,5 +98,29 @@ const List<LevelDefinition> kLevels = [
     winLine: 'Saved in a format from this century at last.',
     lossLine: 'The old file format could not keep you. Nothing personal.',
     buildBoss: LegacyFormatBoss.new,
+  ),
+  LevelDefinition(
+    number: 7,
+    boss: 'Embedded Video',
+    tagline: 'It worked at home',
+    winLine: 'The video is over. Nobody asked for a replay.',
+    lossLine: 'You are buffering. The audience is very understanding.',
+    buildBoss: EmbeddedVideoBoss.new,
+  ),
+  LevelDefinition(
+    number: 8,
+    boss: 'Shared Deck',
+    tagline: 'Anyone with the link',
+    winLine: 'Sharing is off. The deck is yours again. Mostly.',
+    lossLine: 'Somebody selected you and pressed Delete.',
+    buildBoss: SharedDeckBoss.new,
+  ),
+  LevelDefinition(
+    number: 9,
+    boss: 'Auto-Advance',
+    tagline: 'Next slide, ready or not',
+    winLine: 'The deck has stopped. The floor is yours.',
+    lossLine: 'The deck went on without you.',
+    buildBoss: AutoAdvanceBoss.new,
   ),
 ];

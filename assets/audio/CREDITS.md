@@ -50,6 +50,22 @@ to their makers and are not used here.
 | `format_upgraded.wav` | A phase converted one format forward | `tool/make_sounds.py` | CC0 1.0 |
 | `compatibility_checker.wav` | The Compatibility Checker coming up | `tool/make_sounds.py` | CC0 1.0 |
 | `legacy_converted.wav` | The deck converted at last | `tool/make_sounds.py` | CC0 1.0 |
+| `video_hit.wav` | Embedded Video knocked ahead | `tool/make_sounds.py` | CC0 1.0 |
+| `video_buffering.wav` | The video stalling | `tool/make_sounds.py` | CC0 1.0 |
+| `video_ad.wav` | An ad break starting | `tool/make_sounds.py` | CC0 1.0 |
+| `video_ad_skipped.wav` | The ad skipped | `tool/make_sounds.py` | CC0 1.0 |
+| `video_ended.wav` | The video over | `tool/make_sounds.py` | CC0 1.0 |
+| `advance_hit.wav` | Auto-Advance knocked | `tool/make_sounds.py` | CC0 1.0 |
+| `advance_warning.wav` | A transition announced | `tool/make_sounds.py` | CC0 1.0 |
+| `advance_slide.wav` | The next slide landing | `tool/make_sounds.py` | CC0 1.0 |
+| `advance_stopped.wav` | The deck stopped | `tool/make_sounds.py` | CC0 1.0 |
+| `shared_hit.wav` | Shared Deck knocked | `tool/make_sounds.py` | CC0 1.0 |
+| `copy_burst.wav` | A conflicted copy bursting | `tool/make_sounds.py` | CC0 1.0 |
+| `deck_sync.wav` | The files syncing | `tool/make_sounds.py` | CC0 1.0 |
+| `lock_warning.wav` | An editor selecting part of the floor | `tool/make_sounds.py` | CC0 1.0 |
+| `lock_closed.wav` | That part locked | `tool/make_sounds.py` | CC0 1.0 |
+| `editor_left.wav` | An editor leaving | `tool/make_sounds.py` | CC0 1.0 |
+| `sharing_stopped.wav` | Sharing switched off | `tool/make_sounds.py` | CC0 1.0 |
 | `key_click.wav` | A story caption typing itself out | `tool/make_sounds.py` | CC0 1.0 |
 | `menu_loop.wav` | Menu music: hold music for a template | `tool/make_sounds.py` | CC0 1.0 |
 | `fight_loop.wav` | Fight music: the same template, at a deadline | `tool/make_sounds.py` | CC0 1.0 |

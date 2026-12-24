@@ -241,7 +241,9 @@ class MainMenuPage extends SlidePage {
     );
   }
 
-  static const _counts = ['One', 'Two', 'Three', 'Four', 'Five', 'Six'];
+  static const _counts = [
+    'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', //
+  ];
 
   /// The footer, counting down the features still in the way.
   static String footerLine(int featuresLeft) {
