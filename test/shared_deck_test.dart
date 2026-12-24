@@ -113,12 +113,12 @@ void main() {
       _game,
       (game) async {
         final (_, boss) = await _openSynced(game);
-        expect(boss.readout, '9 people editing');
+        expect(boss.readout, '9 editors');
         boss.takeHit(SharedDeckBoss.hitsPerEditor);
-        expect(boss.readout, '8 people editing');
+        expect(boss.readout, '8 editors');
         expect(boss.editors, isNot(contains(Editor.everyone.last)));
         boss.takeHit(boss.remainingHits - 1);
-        expect(boss.readout, '1 person editing');
+        expect(boss.readout, '1 editor');
       },
     );
 

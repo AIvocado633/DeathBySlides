@@ -321,7 +321,7 @@ you meant, never exactly there. In this fight the arena is the enemy.
   so dodging means reaching a different line in time. Pep Talk's slower shots
   give the guides longer to read.
 - **Its health is the grid spacing**, which the floor draws and you snap to
-  alike: `Spacing 2 cm`, then 1.5, 1.25, 1, 0.75, 0.5 and 0.25 cm, three hits
+  alike: `2 cm`, then 1.5, 1.25, 1, 0.75, 0.5 and 0.25 cm, three hits
   each. Coarse means few lanes and chunky hops; fine means more lanes to watch
   but smoother movement. Run it out and snapping is `Off`.
 
@@ -407,12 +407,12 @@ about *whose* things are.
   gets in until the editor lets go. At most two parts are taken at once and
   never corner to corner; a test holds every pair to leaving a full-size player
   a way out from anywhere.
-- **Its health is the people in the file**, `9 people editing`, three hits
+- **Its health is the people in the file**, `9 editors`, three hits
   each. They leave by name.
 
 Aim assist only bends towards the original.
 
-![Shared Deck, with two parts of the floor locked](docs/images/fight-shared-deck.png)
+![Shared Deck, with one part of the floor locked and the next one marked](docs/images/fight-shared-deck.png)
 
 ### Slide 9 — Auto-Advance
 
@@ -435,7 +435,7 @@ Pep Talk's slower shots slow the transitions as well, and announce them for
 longer. A feature can move the player along with the board through
 `BossContext.carryPlayer`.
 
-![Auto-Advance, pushing left](docs/images/fight-auto-advance.png)
+![Auto-Advance, pushing up](docs/images/fight-auto-advance.png)
 
 ### Slide 10 — Presenter View
 
@@ -464,7 +464,7 @@ A feature can have the player shoot from somewhere else through
 
 A hit is never just a number going down. Whatever was hit flashes and squashes,
 the board shakes when the player takes one, and what the hit cost floats off it
-in that side's own units — `−6 pt` off Shrink-to-Fit, `−1 shape` off the Diagram Wizard, `−1 layout` off the Master Template, `−1 animation` off the Build Order, `−0.25 cm` off Snap to Grid, `Saved as 2007` off the Legacy Format,
+in that side's own units — `−6 pt` off Shrink-to-Fit, `−1 shape` off the Diagram Wizard, `−1 layout` off the Master Template, `−1 effect` off the Build Order, `−0.25 cm` off Snap to Grid, `Saved as 2007` off the Legacy Format,
 `−0:10` off Embedded Video, `Tapir left` off Shared Deck, `−1 slide` off Auto-Advance, `−1 note` off Presenter View, `−13%`
 off the player. Health is never a bar in this game, so the numbers say what the
 readouts say.

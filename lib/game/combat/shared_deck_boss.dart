@@ -129,8 +129,8 @@ class SharedDeckBoss extends Boss with BulletTarget {
   @override
   String get readout => switch (editorsLeft) {
     0 => 'just you',
-    1 => '1 person editing',
-    final count => '$count people editing',
+    1 => '1 editor',
+    final count => '$count editors',
   };
 
   @override

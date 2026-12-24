@@ -83,7 +83,7 @@ class SnapToGridBoss extends Boss with BulletTarget {
   int get totalHits => spacingsCm.length * hitsPerSpacing;
 
   @override
-  String get readout => spacingCm == null ? 'Off' : 'Spacing $_spacingLabel';
+  String get readout => _spacingLabel;
 
   /// The spacing as the dialog writes it: `2 cm`, `0.25 cm`, or `Off`.
   String get _spacingLabel {

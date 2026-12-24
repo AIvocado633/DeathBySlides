@@ -175,9 +175,10 @@ class ArenaPage extends SlidePage {
         anchor: Anchor.centerLeft,
       ),
       // Each feature reports its health in its own units, so the readout is
-      // the boss's own wording rather than a percentage.
+      // the boss's own wording rather than a percentage. Its name is left to
+      // the title: there is only room for a few words beside the arena.
       _bossReadout = TextComponent(
-        text: _bossReadoutText,
+        text: boss.readout,
         textRenderer: SlideText.showBody,
         position: Vector2(1224, 524),
         anchor: Anchor.centerRight,
@@ -212,8 +213,6 @@ class ArenaPage extends SlidePage {
 
   String get _playerReadout =>
       'You: ${(player.health.fraction * 100).round()}%';
-
-  String get _bossReadoutText => '${level.boss}: ${boss.readout}';
 
   /// How long the frozen board stays up after the deck's last slide is won,
   /// before the show ends.
@@ -383,7 +382,7 @@ class ArenaPage extends SlidePage {
     }
     if (_shownReadout != boss.readout) {
       _shownReadout = boss.readout;
-      _bossReadout.text = _bossReadoutText;
+      _bossReadout.text = boss.readout;
     }
   }
 

@@ -34,7 +34,7 @@ void main() {
       (game) async {
         final (arena, boss) = await _open(game);
 
-        expect(boss.readout, 'Spacing 2 cm');
+        expect(boss.readout, '2 cm');
         expect(arena.floor.gridSpacing, 2 * SnapToGridBoss.unitsPerCm);
         expect(arena.player.positionFilter, isNotNull);
         final at = arena.player.position;
@@ -90,7 +90,7 @@ void main() {
           expect(_onALine(arena.floor, at.x, rows: false), isTrue);
           expect(_onALine(arena.floor, at.y, rows: true), isTrue);
         }
-        expect(boss.readout, 'Spacing 0.25 cm');
+        expect(boss.readout, '0.25 cm');
       },
     );
 
