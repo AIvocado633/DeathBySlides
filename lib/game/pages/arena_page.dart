@@ -213,7 +213,8 @@ class ArenaPage extends SlidePage {
   String get _playerReadout =>
       'You: ${(player.health.fraction * 100).round()}%';
 
-  String get _bossReadoutText => '${level.boss}: ${boss.readout}';
+  String get _bossReadoutText =>
+      boss.isNamedInReadout ? '${level.boss}: ${boss.readout}' : boss.readout;
 
   /// How long the frozen board stays up after the deck's last slide is won,
   /// before the show ends.

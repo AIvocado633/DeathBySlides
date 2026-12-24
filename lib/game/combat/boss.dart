@@ -146,6 +146,10 @@ abstract class Boss extends PositionComponent with CollisionCallbacks, HasAudio 
   /// count -- in its own units rather than as a percentage.
   String get readout;
 
+  /// Whether the arena puts the feature's name in front of [readout]. Off for
+  /// one whose name would push the text over the arena; the title has it too.
+  bool get isNamedInReadout => true;
+
   bool get isDefeated;
 
   /// Every effect this feature plays, so the arena can load them before the
