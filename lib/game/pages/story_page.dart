@@ -19,7 +19,7 @@ import 'cutscene_page.dart';
 /// The story between two slides: the same night, a little later each time.
 ///
 /// Scene [after] plays once slide [after] is won, on the way into the next
-/// one. From scene 6 on the presenter is on stage, and scene 10 comes before the
+/// one. From scene 6 on the presenter is on stage, and scene 11 comes before the
 /// end of the show. Each shows the clock moving on, the beaten feature gone, and the
 /// next one turning up.
 class StoryPage extends CutscenePage {
@@ -41,6 +41,7 @@ class StoryPage extends CutscenePage {
     8: (clock: '9:13 AM', opening: '9:13 AM. Everybody has left the file.'),
     9: (clock: '9:20 AM', opening: '9:20 AM. The deck has stopped.'),
     10: (clock: '9:31 AM', opening: '9:31 AM. The right screen, at last.'),
+    11: (clock: '9:42 AM', opening: '9:42 AM. The battery is flat.'),
   };
 
   static const double sceneLength = 8.5;
@@ -67,6 +68,8 @@ class StoryPage extends CutscenePage {
     Cue.advanceSlide,
     Cue.advanceWarning,
     Cue.displaysSwapped,
+    Cue.laserLocked,
+    Cue.laserDrawing,
     Cue.applause,
   ];
 
@@ -107,6 +110,8 @@ class StoryPage extends CutscenePage {
         _autoAdvanceArrives();
       case 9:
         _presenterViewArrives();
+      case 10:
+        _laserPointerArrives();
       default:
         _theEnd();
     }
@@ -352,7 +357,25 @@ class StoryPage extends CutscenePage {
     });
   }
 
-  /// After Presenter View: the rest of the talk, and the applause.
+  /// After Presenter View: one number to point out, and a dot that has ideas
+  /// of its own.
+  void _laserPointerArrives() {
+    final presenter = _onStage(x: kSlideWidth / 2);
+    final wall = _Projection(10);
+    at(0, () => add(wall));
+    at(2.2, () => say('Just one number to point out…'));
+    at(3.6, () {
+      game.audio.play(Cue.laserLocked);
+      wall.pointAt(const Offset(150, 96));
+    });
+    at(5.6, () {
+      say('Nobody looked at anything else again.');
+      game.audio.play(Cue.laserDrawing);
+      _interrupt(presenter, 'laser_pointer', Palette.laserPointer);
+    });
+  }
+
+  /// After Laser Pointer: the rest of the talk, and the applause.
   void _theEnd() {
     final presenter = _onStage(x: kSlideWidth / 2);
     at(2.4, () => say('The presenter does the rest by heart.'));
@@ -444,6 +467,43 @@ class _Projection extends PositionComponent {
   /// Speaker notes shown in place of the slide, once it is the wrong screen.
   List<String> notes = const [];
 
+  /// What a laser pointer is circling, and for how long it has.
+  Offset? _pointedAt;
+  double _pointedFor = 0;
+
+  void pointAt(Offset target) => _pointedAt = target;
+
+  @override
+  void update(double dt) {
+    super.update(dt);
+    if (_pointedAt != null) {
+      _pointedFor += dt;
+    }
+  }
+
+  final Paint _laser = Paint()..color = Palette.laser;
+  final Paint _laserTrail = Paint()
+    ..color = Palette.laser.withValues(alpha: 0.5)
+    ..style = PaintingStyle.stroke
+    ..strokeWidth = 3;
+
+  /// Round and round the number, leaving its loop behind.
+  void _paintLaser(Canvas canvas, Offset target) {
+    final turned = _pointedFor * 4;
+    final loop = Rect.fromCenter(center: target, width: 230, height: 62);
+    canvas
+      ..drawArc(loop, 0, math.min(turned, 2 * math.pi), false, _laserTrail)
+      ..drawCircle(
+        target +
+            Offset(
+              math.cos(turned) * loop.width / 2,
+              math.sin(turned) * loop.height / 2,
+            ),
+        6,
+        _laser,
+      );
+  }
+
   final Paint _surface = Paint()..color = Palette.slide;
   final Paint _title = Paint()..color = Palette.brand;
   final Paint _line = Paint()..color = Palette.placeholderStroke;
@@ -479,6 +539,9 @@ class _Projection extends PositionComponent {
     );
     for (final (:tip, :editor) in cursors) {
       paintEditorCursor(canvas, tip, editor);
+    }
+    if (_pointedAt case final target?) {
+      _paintLaser(canvas, target);
     }
   }
 }

@@ -61,6 +61,8 @@ STEEL_DARK = "8A90A0"
 NAVY = "1E2638"
 VIDEO = "2E9E5B"
 VIDEO_DARK = "1F6E3F"
+LASER = "FF2D3D"
+LASER_DARK = "A31220"
 PRESENTER = "B4D44A"
 PRESENTER_DARK = "6B8420"
 SHARED = "1E9BD1"
@@ -510,6 +512,32 @@ def presenter_view(state, frame):
     return floor + pose
 
 
+def laser_pointer(state, frame):
+    """A pointer pen, point down, that never lets anybody look elsewhere."""
+    look, say = expression(state, frame)
+    lit = state != "die"
+    # The lens glows brighter and dimmer while it idles.
+    glow = 74 + 10 * math.sin(frame * math.pi / 4) if state == "idle" else 74
+    pose = [
+        rounded(334, 118, 26, 120, STEEL_DARK, NAVY, 0.4, OUTLINE * 0.75),
+        rounded(256, 74, 96, 60, NAVY, INK, 0.4),
+        triangle(256, 400, 150, 84, STEEL_DARK, NAVY, rot=180),
+        rounded(256, 226, 196, 300, STEEL, STEEL_DARK, 0.24),
+        rect(256, 340, 184, 20, STEEL_DARK),
+        rounded(256, 130, 70, 44, LASER, LASER_DARK, 0.5, OUTLINE * 0.75),
+        *eyes(256, 222, 46, 34, look),
+        *mouth(256, 292, 60, say),
+        *([oval(256, 434, glow, glow, fill=LASER, alpha=0.35)] if lit else []),
+        oval(256, 434, 40, 40, fill=LASER if lit else NAVY, line=LASER_DARK if lit else INK, width=OUTLINE * 0.75),
+    ]
+    floor = [shadow(256, 484, 190)]
+    if state == "hit":
+        return hit_pose(pose, frame, floor)
+    if state == "die":
+        return moved(die_pose(pose, frame, floor), -[0, 26, 60][frame], 0)
+    return floor + pose
+
+
 # Idle runs 16 frames at the game's 0.14 s a frame, so the blink comes
 # every two seconds or so rather than every one.
 FRAMES = {"idle": 16, "walk": 4, "hit": 2, "die": 3, "cheer": 2}
@@ -524,6 +552,7 @@ CAST = {
     "shared_deck": (shared_deck, ["idle", "hit", "die"]),
     "auto_advance": (auto_advance, ["idle", "hit", "die"]),
     "presenter_view": (presenter_view, ["idle", "hit", "die"]),
+    "laser_pointer": (laser_pointer, ["idle", "hit", "die"]),
 }
 
 

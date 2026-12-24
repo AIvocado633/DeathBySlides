@@ -7,7 +7,7 @@ defeated you.
 
 Each level is a slide. Each boss is a feature — Shrink-to-Fit, the Diagram
 Wizard, the Master Template, the Build Order, Snap to Grid, the Legacy Format,
-and then, live on stage, Embedded Video, Shared Deck, Auto-Advance and Presenter View. You fight them from a top-down
+and then, live on stage, Embedded Video, Shared Deck, Auto-Advance, Presenter View and Laser Pointer. You fight them from a top-down
 view inside the slide, with a character built out of autoshapes.
 
 The game takes place inside a made-up slide editor with a look of its own —
@@ -21,15 +21,15 @@ Built with Flutter and the [Flame](https://flame-engine.org) engine.
 
 ## Status
 
-All ten slides are playable end to end.
+All eleven slides are playable end to end.
 
 - **Start menu** — a title slide in the editor's normal view, with toolbar,
   status bar, dashed placeholders and staggered fly-in entrances.
-- **Light Table** — level select, showing all ten slides (see *Progression*
+- **Light Table** — level select, showing all eleven slides (see *Progression*
   below).
-- **Slide show** — ten fights: Shrink-to-Fit, the Diagram Wizard, the Master
+- **Slide show** — eleven fights: Shrink-to-Fit, the Diagram Wizard, the Master
   Template, the Build Order, Snap to Grid, the Legacy Format, Embedded Video,
-  Shared Deck, Auto-Advance and Presenter View, with twin-stick controls (see below).
+  Shared Deck, Auto-Advance, Presenter View and Laser Pointer, with twin-stick controls (see below).
 - **Tweaks** — settings for controls, motion and sound, and **Pep Talk**, the
   optional assists (see below).
 - **Sound** — effects for every shot, hit and win, and music for menus and
@@ -53,17 +53,17 @@ slide, a scene of about eight seconds plays. The clock moves on, the beaten
 feature is gone, and the next one turns up: the Design Ideas dialog with only
 one button, a theme applied to every slide, one animation that came with
 sixteen friends, a box that won't stay put, and a save dialog from 2003. Slide 6
-leads into 8:59 AM, with the presenter walking on stage, and the last four
+leads into 8:59 AM, with the presenter walking on stage, and the last five
 slides are fought during the presentation itself: a video that worked at home,
 a link that somebody shared, a deck that moves on without being asked,
-and speaker notes on the wrong screen. The last win leads into the
+speaker notes on the wrong screen, and a red dot nobody can look away from. The last win leads into the
 presenter finishing by heart, before the end of the show.
 
 Each scene plays once, whether you go on with *Next Slide* or from the light
 table. Retrying a slide never plays one. *Skip* works as it does in the intro.
 *The Night Before* replays the intro and then every scene seen so far.
 
-![The ten scenes between slides](docs/images/story.png)
+![The eleven scenes between slides](docs/images/story.png)
 
 ### Progression
 
@@ -81,7 +81,7 @@ device. Any slide you have opened can be replayed.
 - **Winning the last slide** ends the show the way every slide show ends: a
   black screen reading *End of slide show, click to exit.*, with the credits
   in its speaker notes. Any tap, key or button goes back to the title slide,
-  which now knows the deck is done — the status bar reads *Slide 10 of 10 ·
+  which now knows the deck is done — the status bar reads *Slide 11 of 11 ·
   Presented*, nothing stands between you and the end of the deck, and the
   presenter is, for once, pleased with itself. Being done is just every slide
   won, so it is saved with the wins, and every slide can still be replayed.
@@ -460,12 +460,36 @@ A feature can have the player shoot from somewhere else through
 
 ![Presenter View, with the notes scrolling past the gap](docs/images/fight-presenter-view.png)
 
+### Slide 11 — Laser Pointer
+
+One red dot, and everybody looks at it. This fight throws nothing at all; it
+**draws**. The dot chases you, stops, and then does one of the three things a
+presenter does with a laser pointer:
+
+- **It points**: a beam from the pointer, through the dot, to the wall.
+- **It circles** what matters. When the ring closes, everything inside burns.
+- **It underlines**: a line across the whole board.
+
+Whatever it draws is harmless while it is being drawn, and burns for a moment
+once it is done. There is only one dot, so there is only ever one stroke to get
+out of, and the pointer holds still while drawing: a good time to shoot. From
+half its battery on, the beam bounces off the first wall and the dot rests for
+less. Its health is that battery, from `100% power` down in tenths, five hits
+each.
+
+A stroke hits an area rather than colliding, so whether it can be left in time
+is plain geometry. The tests put a full-size player all over the arena, for
+beams from across the pointer's path, and hold each stroke to leaving a way out
+even after a fifth of a second to react.
+
+![Laser Pointer, with the beam about to bounce](docs/images/fight-laser-pointer.png)
+
 ### How a hit feels
 
 A hit is never just a number going down. Whatever was hit flashes and squashes,
 the board shakes when the player takes one, and what the hit cost floats off it
 in that side's own units — `−6 pt` off Shrink-to-Fit, `−1 shape` off the Diagram Wizard, `−1 layout` off the Master Template, `−1 effect` off the Build Order, `−0.25 cm` off Snap to Grid, `Saved as 2007` off the Legacy Format,
-`−0:10` off Embedded Video, `Tapir left` off Shared Deck, `−1 slide` off Auto-Advance, `−1 note` off Presenter View, `−13%`
+`−0:10` off Embedded Video, `Tapir left` off Shared Deck, `−1 slide` off Auto-Advance, `−1 note` off Presenter View, `−10% power` off Laser Pointer, `−13%`
 off the player. Health is never a bar in this game, so the numbers say what the
 readouts say.
 
@@ -560,7 +584,7 @@ lib/
   game/
     death_by_slides_game.dart  FlameGame + RouterComponent; one route per screen
     routes.dart              Route names
-    levels.dart              The ten slides, and the boss each one builds
+    levels.dart              The eleven slides, and the boss each one builds
     combat/impact.dart       Hit flashes, shakes and damage numbers, in one place
     deck.dart                Which slides are open, given what has been won
     slide/

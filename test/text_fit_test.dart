@@ -2,6 +2,8 @@ import 'dart:io';
 
 import 'package:death_by_slides/game/death_by_slides_game.dart';
 import 'package:death_by_slides/game/levels.dart';
+import 'package:death_by_slides/game/pages/light_table_page.dart';
+import 'package:death_by_slides/game/routes.dart';
 import 'package:flame/components.dart';
 import 'package:flame_test/flame_test.dart';
 import 'package:flutter/services.dart';
@@ -32,6 +34,33 @@ void main() {
     }
     await loader.load();
   });
+
+  testWithGame<DeathBySlidesGame>(
+    'the light table: no caption runs into the next one, or off the slide',
+    () => DeathBySlidesGame(unlockAll: true),
+    (game) async {
+      await game.ready();
+      game.router.pushNamed(Routes.lightTable);
+      await game.ready();
+      final thumbnails = game.router.currentRoute.children
+          .whereType<LightTablePage>()
+          .single
+          .children
+          .whereType<SlideThumbnail>()
+          .toList();
+      expect(thumbnails, hasLength(kLevels.length));
+      // Side by side, there are 20 px between thumbnails.
+      for (final thumbnail in thumbnails) {
+        for (final text in thumbnail.children.whereType<TextComponent>()) {
+          expect(
+            text.toRect().right,
+            lessThanOrEqualTo(thumbnail.width + 10),
+            reason: text.text,
+          );
+        }
+      }
+    },
+  );
 
   for (final level in kLevels) {
     testWithGame<DeathBySlidesGame>(

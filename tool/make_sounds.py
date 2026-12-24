@@ -575,6 +575,50 @@ def presenter_closed() -> np.ndarray:
     return mix(d, (0, fold), *final)
 
 
+def pointer_hit() -> np.ndarray:
+    """Laser Pointer knocked: a tap on a metal pen."""
+    d = 0.12
+    t = t_axis(d)
+    return (np.sin(2 * np.pi * 1870 * t) + 0.5 * np.sin(2 * np.pi * 3110 * t)) * env(d, 0.0006, 0.1)
+
+
+def battery_drained() -> np.ndarray:
+    """Ten percent gone: two notes, and the second one is lower."""
+    return mix(0.35, (0, pluck(hz("E", 5), 0.16)), (0.12, pluck(hz("A", 4), 0.22)))
+
+
+def laser_locked() -> np.ndarray:
+    """The dot stopping on somebody: a click, and a whine winding up."""
+    d = 0.5
+    click = highpass(noise(0.02), 2500) * env(0.02, 0.0005, 0.02)
+    whine = np.sin(sweep(520, 1500, 0.46, 1.8)) * env(0.46, 0.3, 0.6) * 0.5
+    return mix(d, (0, click), (0.02, whine))
+
+
+def laser_drawing() -> np.ndarray:
+    """The dot drawing: a thin tone going round once."""
+    d = 0.9
+    t = t_axis(d)
+    wobble = 2 * np.pi * 760 * t + 26 * np.sin(2 * np.pi * 1.1 * t)
+    return np.sin(wobble) * env(d, 0.08, 1.4) * 0.5
+
+
+def laser_burn() -> np.ndarray:
+    """What it drew, burning: a zap with a fizz on top."""
+    d = 0.4
+    zap = lowpass(np.sign(np.sin(sweep(900, 180, 0.3, 0.6))), 2400) * env(0.3, 0.002, 0.3) * 0.7
+    fizz = highpass(noise(0.38), 3000) * env(0.38, 0.01, 0.36) * 0.4
+    return mix(d, (0, zap), (0, fizz))
+
+
+def pointer_flat() -> np.ndarray:
+    """Out of battery: the whine runs down, and the room can breathe."""
+    d = 1.5
+    down = np.sin(sweep(1500, 90, 0.7, 0.6)) * env(0.7, 0.005, 0.9) * 0.6
+    final = [(0.65 + i * 0.08, pluck(f, 0.75, 1.5) * 0.6) for i, f in enumerate(chord("C", "maj", 4))]
+    return mix(d, (0, down), *final)
+
+
 # --- Music -------------------------------------------------------------------
 
 NOTE = {n: i for i, n in enumerate("C C# D D# E F F# G G# A A# B".split())}
@@ -764,6 +808,12 @@ def main() -> None:
         "swap_warning.wav": swap_warning,
         "displays_swapped.wav": displays_swapped,
         "presenter_closed.wav": presenter_closed,
+        "pointer_hit.wav": pointer_hit,
+        "battery_drained.wav": battery_drained,
+        "laser_locked.wav": laser_locked,
+        "laser_drawing.wav": laser_drawing,
+        "laser_burn.wav": laser_burn,
+        "pointer_flat.wav": pointer_flat,
     }
     for name, build in on_stage.items():
         write(name, build())

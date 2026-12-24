@@ -28,7 +28,7 @@ enum Display {
 /// What the boss is busy with.
 enum PresenterPhase { throwing, readingNotes, announcingSwap, swapping }
 
-/// The tenth and last boss: the view only the presenter was meant to see.
+/// The tenth boss: the view only the presenter was meant to see.
 ///
 /// The arena is two screens. The player stands on the left one, and a
 /// **mirror image** of it on the right, doing everything the other way round.

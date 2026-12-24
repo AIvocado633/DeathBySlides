@@ -12,7 +12,7 @@ sprites were drawn in; the game itself is not tied to any one editor.
 This document is the contract between the deck and the code.
 
 ![The cast: the presenter, Shrink-to-Fit, the Diagram Wizard, the Master
-Template, Snap to Grid, Embedded Video, Shared Deck, Auto-Advance and Presenter View, idle, blinking, hit and beaten](images/cast.png)
+Template, Snap to Grid, Embedded Video, Shared Deck, Auto-Advance, Presenter View and Laser Pointer, idle, blinking, hit and beaten](images/cast.png)
 
 ## Where things live
 
@@ -62,6 +62,7 @@ Which actors use which:
 | Shared Deck — the face in every file, copies included | `shared_deck` | `idle`, `hit`, `die` |
 | Auto-Advance | `auto_advance` | `idle`, `hit`, `die` |
 | Presenter View | `presenter_view` | `idle`, `hit`, `die` |
+| Laser Pointer | `laser_pointer` | `idle`, `hit`, `die` |
 
 ### Directions
 

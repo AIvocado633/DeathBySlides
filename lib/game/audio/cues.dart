@@ -148,6 +148,24 @@ enum Cue {
   /// Presenter View closed for good.
   presenterClosed('presenter_closed.wav', length: 1.5, maxVoices: 1),
 
+  /// Laser Pointer knocked.
+  pointerHit('pointer_hit.wav', length: 0.12, maxVoices: 3),
+
+  /// Ten percent of its battery gone.
+  batteryDrained('battery_drained.wav', length: 0.35, maxVoices: 1),
+
+  /// The dot stopped, and the beam is coming.
+  laserLocked('laser_locked.wav', length: 0.5, maxVoices: 1),
+
+  /// The dot started to circle or underline something.
+  laserDrawing('laser_drawing.wav', length: 0.9, maxVoices: 1),
+
+  /// What it drew, burning.
+  laserBurn('laser_burn.wav', length: 0.4, maxVoices: 1),
+
+  /// Laser Pointer out of battery.
+  pointerFlat('pointer_flat.wav', length: 1.5, maxVoices: 1),
+
   /// A page's fly-in entrances. Several things fly in at once, so it plays
   /// once per page rather than once per thing.
   whoosh('whoosh.wav', length: 0.42, maxVoices: 1),

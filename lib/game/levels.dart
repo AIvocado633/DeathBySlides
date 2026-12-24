@@ -4,6 +4,7 @@ import 'combat/boss.dart';
 import 'combat/build_order_boss.dart';
 import 'combat/diagram_wizard_boss.dart';
 import 'combat/embedded_video_boss.dart';
+import 'combat/laser_pointer_boss.dart';
 import 'combat/legacy_format_boss.dart';
 import 'combat/master_template_boss.dart';
 import 'combat/presenter_view_boss.dart';
@@ -71,7 +72,7 @@ const List<LevelDefinition> kLevels = [
   LevelDefinition(
     number: 3,
     boss: 'Master Template',
-    tagline: 'Changes everything at once',
+    tagline: 'Changes it all at once',
     winLine: 'The Master Template has been overruled.',
     lossLine: 'The Master Template changed you, along with everything else.',
     buildBoss: MasterTemplateBoss.new,
@@ -79,7 +80,7 @@ const List<LevelDefinition> kLevels = [
   LevelDefinition(
     number: 4,
     boss: 'Build Order',
-    tagline: 'Seventeen triggers, no order',
+    tagline: '17 triggers, no order',
     winLine: 'The Build Order is finally empty.',
     lossLine: 'Your exit animation was set to On Click. Someone clicked.',
     buildBoss: BuildOrderBoss.new,
@@ -87,7 +88,7 @@ const List<LevelDefinition> kLevels = [
   LevelDefinition(
     number: 5,
     boss: 'Snap to Grid',
-    tagline: 'Almost where you wanted it',
+    tagline: 'Almost where you wanted',
     winLine: 'Snap to Grid is off. Nothing lines up. It is fine.',
     lossLine: 'You were snapped to the nearest gridline and left there.',
     buildBoss: SnapToGridBoss.new,
@@ -131,5 +132,13 @@ const List<LevelDefinition> kLevels = [
     winLine: 'The notes are yours alone again.',
     lossLine: 'The audience has read your notes. All of them.',
     buildBoss: PresenterViewBoss.new,
+  ),
+  LevelDefinition(
+    number: 11,
+    boss: 'Laser Pointer',
+    tagline: 'Look at the dot',
+    winLine: 'The battery is flat. They are looking at you again.',
+    lossLine: 'You have been pointed out.',
+    buildBoss: LaserPointerBoss.new,
   ),
 ];
