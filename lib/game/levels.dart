@@ -6,6 +6,7 @@ import 'combat/diagram_wizard_boss.dart';
 import 'combat/embedded_video_boss.dart';
 import 'combat/legacy_format_boss.dart';
 import 'combat/master_template_boss.dart';
+import 'combat/shared_deck_boss.dart';
 import 'combat/snap_to_grid_boss.dart';
 
 /// The deck the player has to get through.
@@ -108,6 +109,14 @@ const List<LevelDefinition> kLevels = [
   ),
   LevelDefinition(
     number: 8,
+    boss: 'Shared Deck',
+    tagline: 'Anyone with the link',
+    winLine: 'Sharing is off. The deck is yours again. Mostly.',
+    lossLine: 'Somebody selected you and pressed Delete.',
+    buildBoss: SharedDeckBoss.new,
+  ),
+  LevelDefinition(
+    number: 9,
     boss: 'Auto-Advance',
     tagline: 'Next slide, ready or not',
     winLine: 'The deck has stopped. The floor is yours.',

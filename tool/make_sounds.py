@@ -480,6 +480,57 @@ def advance_stopped() -> np.ndarray:
     return mix(d, (0, tick), (0.12, tick * 0.9), (0.3, tick * 0.8), (0.55, tick * 0.7), (0.8, chime))
 
 
+def shared_hit() -> np.ndarray:
+    """The original knocked: a soft double tap, two keys at once."""
+    d = 0.12
+    tap = np.sin(sweep(1100, 600, 0.05, 0.6)) * env(0.05, 0.001, 0.045)
+    return mix(d, (0, tap), (0.045, tap * 0.8))
+
+
+def copy_burst() -> np.ndarray:
+    """The wrong file: a buzz of refusal, and paper going everywhere."""
+    d = 0.4
+    buzz = lowpass(np.sign(np.sin(2 * np.pi * 155 * t_axis(0.22))), 1400) * env(0.22, 0.003, 0.22) * 0.7
+    paper = highpass(noise(0.3), 1800) * env(0.3, 0.004, 0.25) * 0.5
+    return mix(d, (0, buzz), (0.06, paper))
+
+
+def deck_sync() -> np.ndarray:
+    """Syncing: two tones circling each other, and a tick when they agree."""
+    d = 0.9
+    t = t_axis(0.75)
+    whirl = (np.sin(sweep(420, 840, 0.75)) + np.sin(sweep(840, 420, 0.75))) * (0.6 + 0.4 * np.sin(2 * np.pi * 9 * t))
+    return mix(d, (0, whirl * env(0.75, 0.05, 1.2) * 0.5), (0.76, pluck(hz("C", 6), 0.14, 2)))
+
+
+def lock_warning() -> np.ndarray:
+    """Somebody joining in: two friendly notes from nobody in particular."""
+    d = 0.4
+    return mix(d, (0, pluck(hz("A", 5), 0.2, 1.5)), (0.12, pluck(hz("D", 6), 0.26, 1.5)))
+
+
+def lock_closed() -> np.ndarray:
+    """A padlock: clack, and the bolt home."""
+    d = 0.3
+    clack = lowpass(noise(0.05), 3200) * env(0.05, 0.0005, 0.04)
+    bolt = np.sin(sweep(420, 180, 0.12)) * env(0.12, 0.001, 0.1)
+    return mix(d, (0, clack), (0.07, bolt), (0.07, clack * 0.6))
+
+
+def editor_left() -> np.ndarray:
+    """One fewer: the same two notes, the other way round."""
+    d = 0.4
+    return mix(d, (0, pluck(hz("D", 6), 0.2, 1.5)), (0.12, pluck(hz("A", 5), 0.26, 1.5)))
+
+
+def sharing_stopped() -> np.ndarray:
+    """Everybody out: the notes run down, and a door shuts."""
+    d = 1.3
+    notes = [(i * 0.09, pluck(f, 0.3, 1.5) * 0.7) for i, f in enumerate([hz(n, o) for n, o in [("D", 6), ("B", 5), ("A", 5), ("F#", 5), ("D", 5)]])]
+    door = lowpass(noise(0.25), 500) * env(0.25, 0.001, 0.22) + np.sin(sweep(130, 55, 0.25)) * env(0.25, 0.001, 0.24)
+    return mix(d, *notes, (0.75, door))
+
+
 # --- Music -------------------------------------------------------------------
 
 NOTE = {n: i for i, n in enumerate("C C# D D# E F F# G G# A A# B".split())}
@@ -656,6 +707,13 @@ def main() -> None:
         "advance_warning.wav": advance_warning,
         "advance_slide.wav": advance_slide,
         "advance_stopped.wav": advance_stopped,
+        "shared_hit.wav": shared_hit,
+        "copy_burst.wav": copy_burst,
+        "deck_sync.wav": deck_sync,
+        "lock_warning.wav": lock_warning,
+        "lock_closed.wav": lock_closed,
+        "editor_left.wav": editor_left,
+        "sharing_stopped.wav": sharing_stopped,
     }
     for name, build in on_stage.items():
         write(name, build())

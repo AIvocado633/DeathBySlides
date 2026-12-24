@@ -61,6 +61,8 @@ STEEL_DARK = "8A90A0"
 NAVY = "1E2638"
 VIDEO = "2E9E5B"
 VIDEO_DARK = "1F6E3F"
+SHARED = "1E9BD1"
+SHARED_DARK = "136A91"
 ADVANCE = "E0662F"
 ADVANCE_DARK = "9E4219"
 
@@ -422,6 +424,36 @@ def embedded_video(state, frame):
     return floor + pose
 
 
+def shared_deck(state, frame):
+    """A slide with a copy of itself behind it, a cursor in its side, and the
+    dots of everyone else who is in the file along the top."""
+    look, say = expression(state, frame)
+    wander = [0, 6, 12, 16, 12, 6, 0, 0][frame % 8] if state == "idle" else 0
+    dots = [
+        oval(156 + i * 50, 152 - (6 if state == "idle" and frame % 4 == i else 0), 44, 44, fill=colour, line=WHITE, width=OUTLINE * 0.5)
+        for i, colour in enumerate((ADVANCE, SNAP, HIGHLIGHT, VIDEO))
+    ]
+    cursor = [
+        triangle(404 - wander, 388 - wander, 56, 74, HIGHLIGHT, HIGHLIGHT_DARK, OUTLINE * 0.6, rot=-38),
+    ]
+    pose = [
+        rounded(200, 440, 44, 46, SHARED_DARK, SHARED_DARK, 0.4),
+        rounded(300, 440, 44, 46, SHARED_DARK, SHARED_DARK, 0.4),
+        rounded(280, 270, 300, 226, "9BD3EC", SHARED_DARK, 0.14),
+        rounded(246, 306, 300, 226, SHARED, SHARED_DARK, 0.14),
+        *dots,
+        *eyes(246, 292, 58, 34, look),
+        *mouth(246, 364, 70, say),
+        *cursor,
+    ]
+    floor = [shadow(256, 466, 310)]
+    if state == "hit":
+        return hit_pose(pose, frame, floor)
+    if state == "die":
+        return moved(die_pose(pose, frame, floor), -[0, 14, 34][frame], 0)
+    return floor + pose
+
+
 def auto_advance(state, frame):
     """A stopwatch that has never once waited for anybody."""
     look, say = expression(state, frame)
@@ -462,6 +494,7 @@ CAST = {
     "master_template": (master_template, ["idle", "hit", "die"]),
     "snap_to_grid": (snap_to_grid, ["idle", "hit", "die"]),
     "embedded_video": (embedded_video, ["idle", "hit", "die"]),
+    "shared_deck": (shared_deck, ["idle", "hit", "die"]),
     "auto_advance": (auto_advance, ["idle", "hit", "die"]),
 }
 

@@ -23,6 +23,7 @@ void main() {
     'master_template': [ActorState.idle, ActorState.hit, ActorState.die],
     'snap_to_grid': [ActorState.idle, ActorState.hit, ActorState.die],
     'embedded_video': [ActorState.idle, ActorState.hit, ActorState.die],
+    'shared_deck': [ActorState.idle, ActorState.hit, ActorState.die],
     'auto_advance': [ActorState.idle, ActorState.hit, ActorState.die],
   };
 

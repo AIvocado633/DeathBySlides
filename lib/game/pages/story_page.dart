@@ -6,6 +6,7 @@ import 'package:flame/components.dart';
 
 import '../audio/game_audio.dart';
 import '../combat/build_order_boss.dart' show BuildPane, BuildQueue;
+import '../combat/shared_deck_boss.dart' show Editor, paintEditorCursor;
 import '../components/low_resolution.dart';
 import '../components/shape_actor.dart';
 import '../components/slide_painting.dart';
@@ -18,7 +19,7 @@ import 'cutscene_page.dart';
 /// The story between two slides: the same night, a little later each time.
 ///
 /// Scene [after] plays once slide [after] is won, on the way into the next
-/// one. From scene 6 on the presenter is on stage, and scene 8 comes before the
+/// one. From scene 6 on the presenter is on stage, and scene 9 comes before the
 /// end of the show. Each shows the clock moving on, the beaten feature gone, and the
 /// next one turning up.
 class StoryPage extends CutscenePage {
@@ -37,7 +38,8 @@ class StoryPage extends CutscenePage {
     5: (clock: '7:45 AM', opening: '7:45 AM. Everything lines up.'),
     6: (clock: '8:59 AM', opening: '8:59 AM. The deck is done.'),
     7: (clock: '9:06 AM', opening: '9:06 AM. The video is over.'),
-    8: (clock: '9:20 AM', opening: '9:20 AM. The deck has stopped.'),
+    8: (clock: '9:13 AM', opening: '9:13 AM. Everybody has left the file.'),
+    9: (clock: '9:20 AM', opening: '9:20 AM. The deck has stopped.'),
   };
 
   static const double sceneLength = 8.5;
@@ -59,6 +61,8 @@ class StoryPage extends CutscenePage {
     Cue.gridFiner,
     Cue.compatibilityChecker,
     Cue.videoBuffering,
+    Cue.lockWarning,
+    Cue.lockClosed,
     Cue.advanceSlide,
     Cue.advanceWarning,
     Cue.applause,
@@ -96,6 +100,8 @@ class StoryPage extends CutscenePage {
       case 6:
         _embeddedVideoArrives();
       case 7:
+        _sharedDeckArrives();
+      case 8:
         _autoAdvanceArrives();
       default:
         _theEnd();
@@ -282,16 +288,36 @@ class StoryPage extends CutscenePage {
     });
   }
 
-  /// After Embedded Video: the slides move on by themselves.
-  void _autoAdvanceArrives() {
+  /// After Embedded Video: the presenter is not alone in the file.
+  void _sharedDeckArrives() {
     final presenter = _onStage(x: kSlideWidth / 2);
     final wall = _Projection(2);
+    at(0, () => add(wall));
+    at(2.2, () => say('“Our numbers speak for themselves.”'));
+    const cursors = [Offset(30, 32), Offset(130, 84), Offset(60, 116)];
+    for (final (i, tip) in cursors.indexed) {
+      at(3.8 + i * 0.6, () {
+        game.audio.play(Cue.lockWarning);
+        wall.cursors.add((tip: tip, editor: Editor.everyone[i]));
+      });
+    }
+    at(5.8, () {
+      say('Somebody had shared the link.');
+      game.audio.play(Cue.lockClosed);
+      _interrupt(presenter, 'shared_deck', Palette.sharedDeck);
+    });
+  }
+
+  /// After Shared Deck: the slides move on by themselves.
+  void _autoAdvanceArrives() {
+    final presenter = _onStage(x: kSlideWidth / 2);
+    final wall = _Projection(3);
     at(0, () => add(wall));
     at(2.2, () => say('“As you can see on this slide…”'));
     for (final (i, start) in [3.6, 4.4, 5.0].indexed) {
       at(start, () {
         game.audio.play(Cue.advanceSlide);
-        wall.slide = 3 + i;
+        wall.slide = 4 + i;
       });
     }
     at(5.6, () {
@@ -387,6 +413,9 @@ class _Projection extends PositionComponent {
 
   int slide;
 
+  /// Who else is in the file, and what each is pointing at.
+  final List<({Offset tip, Editor editor})> cursors = [];
+
   final Paint _surface = Paint()..color = Palette.slide;
   final Paint _title = Paint()..color = Palette.brand;
   final Paint _line = Paint()..color = Palette.placeholderStroke;
@@ -408,6 +437,9 @@ class _Projection extends PositionComponent {
       Vector2(width - 14, height - 18),
       anchor: Anchor.centerRight,
     );
+    for (final (:tip, :editor) in cursors) {
+      paintEditorCursor(canvas, tip, editor);
+    }
   }
 }
 

@@ -188,6 +188,11 @@ abstract final class SlideText {
     style: _style(size: 17, weight: FontWeight.w600, color: Palette.ink),
   );
 
+  /// The name on another editor's cursor, in Shared Deck.
+  static final editorName = TextPaint(
+    style: _style(size: 16, weight: FontWeight.w700, color: Palette.ink),
+  );
+
   /// A 2003-era window's title bar, and the text in its body.
   static final legacyTitle = TextPaint(
     style: _style(size: 15, weight: FontWeight.w700, color: Palette.slide),

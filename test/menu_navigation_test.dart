@@ -233,7 +233,7 @@ void main() {
           game.handleMenuAction(step);
           path.add(_slide(table.focused));
         }
-        expect(path, [6, 7, 3, 2, 1]);
+        expect(path, [7, 8, 3, 2, 1]);
 
         game.handleMenuAction(MenuAction.up);
         expect(
@@ -242,7 +242,7 @@ void main() {
           reason: 'the only thing above the grid',
         );
         game.handleMenuAction(MenuAction.down);
-        expect(_slide(table.focused), 4, reason: 'the nearest slide below');
+        expect(_slide(table.focused), 5, reason: 'the nearest slide below');
       },
     );
 

@@ -15,7 +15,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'arena_harness.dart';
 
-const int _level = 8;
+const int _level = 9;
 
 DeathBySlidesGame _game() => DeathBySlidesGame(unlockAll: true);
 

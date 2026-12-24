@@ -59,6 +59,13 @@ to their makers and are not used here.
 | `advance_warning.wav` | A transition announced | `tool/make_sounds.py` | CC0 1.0 |
 | `advance_slide.wav` | The next slide landing | `tool/make_sounds.py` | CC0 1.0 |
 | `advance_stopped.wav` | The deck stopped | `tool/make_sounds.py` | CC0 1.0 |
+| `shared_hit.wav` | Shared Deck knocked | `tool/make_sounds.py` | CC0 1.0 |
+| `copy_burst.wav` | A conflicted copy bursting | `tool/make_sounds.py` | CC0 1.0 |
+| `deck_sync.wav` | The files syncing | `tool/make_sounds.py` | CC0 1.0 |
+| `lock_warning.wav` | An editor selecting part of the floor | `tool/make_sounds.py` | CC0 1.0 |
+| `lock_closed.wav` | That part locked | `tool/make_sounds.py` | CC0 1.0 |
+| `editor_left.wav` | An editor leaving | `tool/make_sounds.py` | CC0 1.0 |
+| `sharing_stopped.wav` | Sharing switched off | `tool/make_sounds.py` | CC0 1.0 |
 | `key_click.wav` | A story caption typing itself out | `tool/make_sounds.py` | CC0 1.0 |
 | `menu_loop.wav` | Menu music: hold music for a template | `tool/make_sounds.py` | CC0 1.0 |
 | `fight_loop.wav` | Fight music: the same template, at a deadline | `tool/make_sounds.py` | CC0 1.0 |

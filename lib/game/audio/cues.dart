@@ -97,6 +97,27 @@ enum Cue {
   /// The video played to its end.
   videoEnded('video_ended.wav', length: 1.3, maxVoices: 1),
 
+  /// Shared Deck knocked: the original, this time.
+  sharedHit('shared_hit.wav', length: 0.12, maxVoices: 3),
+
+  /// The wrong file hit: a copy bursting into comments.
+  copyBurst('copy_burst.wav', length: 0.4),
+
+  /// The files syncing.
+  deckSync('deck_sync.wav', length: 0.9, maxVoices: 1),
+
+  /// Somebody selecting part of the floor.
+  lockWarning('lock_warning.wav', length: 0.4, maxVoices: 1),
+
+  /// And locking it.
+  lockClosed('lock_closed.wav', length: 0.3, maxVoices: 1),
+
+  /// One person fewer in the file.
+  editorLeft('editor_left.wav', length: 0.4, maxVoices: 1),
+
+  /// Sharing switched off for good.
+  sharingStopped('sharing_stopped.wav', length: 1.3, maxVoices: 1),
+
   /// Auto-Advance knocked: a tap on a stopwatch.
   advanceHit('advance_hit.wav', length: 0.1, maxVoices: 3),
 

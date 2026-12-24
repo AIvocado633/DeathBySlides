@@ -86,8 +86,8 @@ enum SlideTransition {
 /// Where Auto-Advance is between two slides.
 enum AdvancePhase { holding, warning, moving }
 
-/// The eighth and last boss: the setting that shows the next slide whether
-/// or not anyone is ready for it.
+/// The ninth and last boss: the setting that shows the next slide whether or
+/// not anyone is ready for it.
 ///
 /// Every few seconds the deck **advances**, and the transition takes the
 /// whole board with it: the player and every shot in the air are carried
