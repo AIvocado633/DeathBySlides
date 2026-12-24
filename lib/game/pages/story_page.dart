@@ -12,13 +12,14 @@ import '../components/slide_painting.dart';
 import '../slide/fly_in.dart';
 import '../slide/slide_metrics.dart';
 import '../theme/palette.dart';
+import '../theme/slide_text.dart';
 import 'cutscene_page.dart';
 
 /// The story between two slides: the same night, a little later each time.
 ///
 /// Scene [after] plays once slide [after] is won, on the way into the next
-/// one; scene 6 is the morning of the presentation, before the end of the
-/// show. Each shows the clock moving on, the beaten feature gone, and the
+/// one. From scene 6 on the presenter is on stage, and scene 8 comes before the
+/// end of the show. Each shows the clock moving on, the beaten feature gone, and the
 /// next one turning up.
 class StoryPage extends CutscenePage {
   StoryPage({required this.after})
@@ -35,6 +36,8 @@ class StoryPage extends CutscenePage {
     4: (clock: '5:10 AM', opening: '5:10 AM. The animations are gone.'),
     5: (clock: '7:45 AM', opening: '7:45 AM. Everything lines up.'),
     6: (clock: '8:59 AM', opening: '8:59 AM. The deck is done.'),
+    7: (clock: '9:06 AM', opening: '9:06 AM. The video is over.'),
+    8: (clock: '9:20 AM', opening: '9:20 AM. The deck has stopped.'),
   };
 
   static const double sceneLength = 8.5;
@@ -55,6 +58,9 @@ class StoryPage extends CutscenePage {
     Cue.snapHit,
     Cue.gridFiner,
     Cue.compatibilityChecker,
+    Cue.videoBuffering,
+    Cue.advanceSlide,
+    Cue.advanceWarning,
     Cue.applause,
   ];
 
@@ -87,8 +93,12 @@ class StoryPage extends CutscenePage {
         _snapToGridArrives();
       case 5:
         _legacyFormatArrives();
+      case 6:
+        _embeddedVideoArrives();
+      case 7:
+        _autoAdvanceArrives();
       default:
-        _onStage();
+        _theEnd();
     }
   }
 
@@ -222,25 +232,80 @@ class StoryPage extends CutscenePage {
     });
   }
 
-  /// The morning: on stage, at last.
-  void _onStage() {
+  /// The stage, lights down, with the presenter at [x].
+  ShapeActor _onStage({required double x}) {
     final presenter = ShapeActor(
       actor: 'hero',
-      position: Vector2(-160, 400),
+      position: Vector2(x, 400),
       size: Vector2.all(240),
       anchor: Anchor.center,
-    );
+    )..priority = 5;
     at(0, () {
       blackout.opacity = 1;
-      addAll([_Stage(), presenter..priority = 5]);
+      addAll([_Stage(), presenter]);
     });
-    at(2.4, () {
+    return presenter;
+  }
+
+  /// A feature turning up beside the presenter, on stage.
+  void _interrupt(ShapeActor presenter, String actor, Color tint) {
+    presenter.hit();
+    popIn(
+      this,
+      ShapeActor(
+        actor: actor,
+        tint: tint,
+        position: Vector2(900, 440),
+        size: Vector2.all(160),
+        anchor: Anchor.center,
+      )..priority = 5,
+    );
+  }
+
+  /// After the Legacy Format: on stage at last, with a video.
+  void _embeddedVideoArrives() {
+    final presenter = _onStage(x: -160);
+    at(2.2, () {
       say('The presenter walks on stage.');
       presenter.walking = true;
       glide(presenter, Vector2(kSlideWidth / 2, 400), duration: 1.6);
     });
-    at(4.2, () => presenter.walking = false);
-    at(4.6, () {
+    at(3.9, () => presenter.walking = false);
+    at(4.2, () {
+      say('“Let us start with a short video.”');
+      add(_Projection(1));
+    });
+    at(6, () {
+      say('It had worked at home.');
+      game.audio.play(Cue.videoBuffering);
+      _interrupt(presenter, 'embedded_video', Palette.embeddedVideo);
+    });
+  }
+
+  /// After Embedded Video: the slides move on by themselves.
+  void _autoAdvanceArrives() {
+    final presenter = _onStage(x: kSlideWidth / 2);
+    final wall = _Projection(2);
+    at(0, () => add(wall));
+    at(2.2, () => say('“As you can see on this slide…”'));
+    for (final (i, start) in [3.6, 4.4, 5.0].indexed) {
+      at(start, () {
+        game.audio.play(Cue.advanceSlide);
+        wall.slide = 3 + i;
+      });
+    }
+    at(5.6, () {
+      say('Nobody had touched the clicker.');
+      game.audio.play(Cue.advanceWarning);
+      _interrupt(presenter, 'auto_advance', Palette.autoAdvance);
+    });
+  }
+
+  /// After Auto-Advance: the rest of the talk, and the applause.
+  void _theEnd() {
+    final presenter = _onStage(x: kSlideWidth / 2);
+    at(2.4, () => say('The presenter does the rest by heart.'));
+    at(4.8, () {
       say('And the slides, for once, behave.');
       presenter.cheering = true;
       game.audio.play(Cue.applause);
@@ -306,6 +371,43 @@ class _GridOverlay extends PositionComponent {
     for (var y = 0.0; y <= height; y += spacing) {
       canvas.drawLine(Offset(0, y), Offset(width, y), _line);
     }
+  }
+}
+
+/// The slide on the wall behind the presenter, numbered, so the audience can
+/// tell when it changes.
+class _Projection extends PositionComponent {
+  _Projection(this.slide)
+    : super(
+        position: Vector2(kSlideWidth / 2, 168),
+        size: Vector2(300, 169),
+        anchor: Anchor.center,
+        priority: 5,
+      );
+
+  int slide;
+
+  final Paint _surface = Paint()..color = Palette.slide;
+  final Paint _title = Paint()..color = Palette.brand;
+  final Paint _line = Paint()..color = Palette.placeholderStroke;
+
+  @override
+  void render(Canvas canvas) {
+    canvas
+      ..drawRect(size.toRect(), _surface)
+      ..drawRect(Rect.fromLTWH(22, 24, 120.0 + slide % 3 * 40, 16), _title);
+    for (var i = 0; i < 3; i++) {
+      canvas.drawRect(
+        Rect.fromLTWH(22, 68.0 + i * 24, 200 - (i + slide) % 3 * 36, 9),
+        _line,
+      );
+    }
+    SlideText.thumbnailNumber.render(
+      canvas,
+      '$slide',
+      Vector2(width - 14, height - 18),
+      anchor: Anchor.centerRight,
+    );
   }
 }
 

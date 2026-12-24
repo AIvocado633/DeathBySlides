@@ -6,8 +6,8 @@ A 2D mobile game about defeating the presentation-software features that
 defeated you.
 
 Each level is a slide. Each boss is a feature — Shrink-to-Fit, the Diagram
-Wizard, the Master Template, the Build Order, Snap to Grid, and finally the
-Legacy Format. You fight them from a top-down
+Wizard, the Master Template, the Build Order, Snap to Grid, the Legacy Format,
+and then, live on stage, Embedded Video and Auto-Advance. You fight them from a top-down
 view inside the slide, with a character built out of autoshapes.
 
 The game takes place inside a made-up slide editor with a look of its own —
@@ -21,15 +21,15 @@ Built with Flutter and the [Flame](https://flame-engine.org) engine.
 
 ## Status
 
-All six slides are playable end to end.
+All eight slides are playable end to end.
 
 - **Start menu** — a title slide in the editor's normal view, with toolbar,
   status bar, dashed placeholders and staggered fly-in entrances.
-- **Light Table** — level select, showing all six slides (see *Progression*
+- **Light Table** — level select, showing all eight slides (see *Progression*
   below).
-- **Slide show** — six fights: Shrink-to-Fit, the Diagram Wizard, the Master
-  Template, the Build Order, Snap to Grid and the Legacy Format, with
-  twin-stick controls (see below).
+- **Slide show** — eight fights: Shrink-to-Fit, the Diagram Wizard, the Master
+  Template, the Build Order, Snap to Grid, the Legacy Format, Embedded Video
+  and Auto-Advance, with twin-stick controls (see below).
 - **Tweaks** — settings for controls, motion and sound, and **Pep Talk**, the
   optional assists (see below).
 - **Sound** — effects for every shot, hit and win, and music for menus and
@@ -52,15 +52,17 @@ The night goes on between the slides. After each win, on the way into the next
 slide, a scene of about eight seconds plays. The clock moves on, the beaten
 feature is gone, and the next one turns up: the Design Ideas dialog with only
 one button, a theme applied to every slide, one animation that came with
-sixteen friends, a box that won't stay put, and a save dialog from 2003. The
-last win leads into 8:59 AM, with the presenter walking on stage, before the
-end of the show.
+sixteen friends, a box that won't stay put, and a save dialog from 2003. Slide 6
+leads into 8:59 AM, with the presenter walking on stage, and the last two
+slides are fought during the presentation itself: a video that worked at home,
+and a deck that moves on without being asked. The last win leads into the
+presenter finishing by heart, before the end of the show.
 
 Each scene plays once, whether you go on with *Next Slide* or from the light
 table. Retrying a slide never plays one. *Skip* works as it does in the intro.
 *The Night Before* replays the intro and then every scene seen so far.
 
-![The six scenes between slides](docs/images/story.png)
+![The eight scenes between slides](docs/images/story.png)
 
 ### Progression
 
@@ -78,7 +80,7 @@ device. Any slide you have opened can be replayed.
 - **Winning the last slide** ends the show the way every slide show ends: a
   black screen reading *End of slide show, click to exit.*, with the credits
   in its speaker notes. Any tap, key or button goes back to the title slide,
-  which now knows the deck is done — the status bar reads *Slide 6 of 6 ·
+  which now knows the deck is done — the status bar reads *Slide 8 of 8 ·
   Presented*, nothing stands between you and the end of the deck, and the
   presenter is, for once, pleased with itself. Being done is just every slide
   won, so it is saved with the wins, and every slide can still be replayed.
@@ -328,8 +330,8 @@ player with something that is not a shot through `BossContext.strikePlayer`.
 
 ### Slide 6 — Legacy Format
 
-The last slide was saved in 2003, so the whole deck is fought again in the old
-file format: the final exam. Each earlier feature comes back as the old format
+The deck was last saved in 2003, so all of it is fought again in the old file
+format: the final exam before the presentation. Each earlier feature comes back as the old format
 saves it, one stage at a time, in a 2003-era window with a gradient title bar,
 drawn at half the resolution, its name across the arena in WordArt.
 
@@ -357,19 +359,65 @@ stage beaten saves it a format forward. Convert, and everything you lost comes
 back as the slide is saved in a format from this century.
 
 Pep Talk is never switched off: the assists are there because someone needs
-them, and a boss taking them away would only lock that player out of the last
-slide.
+them, and a boss taking them away would only lock that player out of the rest
+of the deck.
 
 The stages borrow the earlier bosses' own attacks: the Build Order's effects
 are `BuildAttack`s any `BuildStage` can play, and a theme puts itself on the
 board with `SlideTheme.applyTo`. A feature switches the player's own features
 off through `BossContext.setPlayerFeature`.
 
+### Slide 7 — Embedded Video
+
+It worked at home. The other fights are about *where* things are; this one is
+about *when*.
+
+- **It buffers.** While the video plays it throws frames of film. Every few
+  seconds it stalls, and every frame in the air stops where it is, outlined in
+  yellow and still able to hurt. Find a place among them, because it then
+  catches up at double speed. The video holds still while it buffers, so that
+  is also the time to hit it.
+- **Its health is the time left**: `4:00 left`, and every hit skips ten
+  seconds ahead.
+- **Ad breaks.** After each minute an ad opens on the side of the arena the
+  player is not on. Behind it the video cannot be hit. *Skip in 2*, *Skip in
+  1*, and only then a *Skip Ad* button, which takes two hits. The ad throws
+  special offers until it is gone.
+
+A `VideoFrame` asks the boss how fast the video is playing, so one value stops,
+starts and hurries everything in the air.
+
+![Embedded Video, buffering](docs/images/fight-embedded-video.png)
+
+### Slide 8 — Auto-Advance
+
+The next slide, ready or not. The deck presents itself, and every transition
+takes the whole board with it.
+
+- **It advances.** The ring around the stopwatch is the time the slide has
+  left. When it runs out a transition is announced — *Push Left*, *Push
+  Right*, *Push Up*, *Push Down* or *Collapse* — with arrows for the way it
+  goes and a red zone where the old slide ends: the far wall, or the middle.
+- **It carries you**, and every shot in the air on both sides. Whoever is in
+  the red zone when the new slide lands is hit. Walking is always faster than
+  the transition, so walk against it; a test holds every transition to being
+  escapable from its worst spot.
+- **Its health is the slides it has left**, `8 slides left`, five hits each.
+  The fewer there are, the less time each one gets, but every hit holds the
+  slide up a moment longer.
+
+Pep Talk's slower shots slow the transitions as well, and announce them for
+longer. A feature can move the player along with the board through
+`BossContext.carryPlayer`.
+
+![Auto-Advance, pushing left](docs/images/fight-auto-advance.png)
+
 ### How a hit feels
 
 A hit is never just a number going down. Whatever was hit flashes and squashes,
 the board shakes when the player takes one, and what the hit cost floats off it
-in that side's own units — `−6 pt` off Shrink-to-Fit, `−1 shape` off the Diagram Wizard, `−1 layout` off the Master Template, `−1 animation` off the Build Order, `−0.25 cm` off Snap to Grid, `Saved as 2007` off the Legacy Format, `−13%`
+in that side's own units — `−6 pt` off Shrink-to-Fit, `−1 shape` off the Diagram Wizard, `−1 layout` off the Master Template, `−1 animation` off the Build Order, `−0.25 cm` off Snap to Grid, `Saved as 2007` off the Legacy Format,
+`−0:10` off Embedded Video, `−1 slide` off Auto-Advance, `−13%`
 off the player. Health is never a bar in this game, so the numbers say what the
 readouts say.
 
@@ -464,7 +512,7 @@ lib/
   game/
     death_by_slides_game.dart  FlameGame + RouterComponent; one route per screen
     routes.dart              Route names
-    levels.dart              The six slides, and the boss each one builds
+    levels.dart              The eight slides, and the boss each one builds
     combat/impact.dart       Hit flashes, shakes and damage numbers, in one place
     deck.dart                Which slides are open, given what has been won
     slide/

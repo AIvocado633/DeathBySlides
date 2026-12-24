@@ -59,6 +59,10 @@ SNAP_DARK = "9C3480"
 STEEL = "CFD3DC"
 STEEL_DARK = "8A90A0"
 NAVY = "1E2638"
+VIDEO = "2E9E5B"
+VIDEO_DARK = "1F6E3F"
+ADVANCE = "E0662F"
+ADVANCE_DARK = "9E4219"
 
 OUTLINE = 12  # px at 512, so an outline survives being drawn at 50 px
 
@@ -392,6 +396,61 @@ def snap_to_grid(state, frame):
     return floor + pose
 
 
+def embedded_video(state, frame):
+    """A video player on two legs: a screen for a face, and a play button
+    where its mouth should be."""
+    look, _ = expression(state, frame)
+    # The scrubber creeps along while it idles, and never gets anywhere.
+    played = 40 + (frame % 8) * 14 if state == "idle" else 60
+    pose = [
+        rounded(196, 432, 44, 50, VIDEO_DARK, VIDEO_DARK, 0.4),
+        rounded(316, 432, 44, 50, VIDEO_DARK, VIDEO_DARK, 0.4),
+        rounded(256, 278, 356, 270, VIDEO, VIDEO_DARK, 0.14),
+        rounded(256, 256, 304, 184, "DCEFE3", None, 0.1, width=0),
+        *eyes(256, 226, 66, 34, look),
+        triangle(260, 304, 50, 54, VIDEO_DARK, None, width=0, rot=90),
+        rect(256, 384, 270, 12, VIDEO_DARK, None, width=0),
+        rect(121 + played / 2, 384, played, 12, WHITE, None, width=0),
+        oval(121 + played, 384, 28, 28, fill=WHITE),
+    ]
+    floor = [shadow(256, 466, 320)]
+    if state == "hit":
+        return hit_pose(pose, frame, floor)
+    if state == "die":
+        # Wide enough to topple off the canvas, so it slides back as it goes.
+        return moved(die_pose(pose, frame, floor), -[0, 20, 44][frame], 0)
+    return floor + pose
+
+
+def auto_advance(state, frame):
+    """A stopwatch that has never once waited for anybody."""
+    look, say = expression(state, frame)
+    turn = frame * 22.5 if state == "idle" else 60
+    hand = Line(256, 296, 256, 188, ADVANCE_DARK, OUTLINE).turned((256, 296), turn)
+    pose = [
+        oval(196, 446, 66, 34, fill=ADVANCE_DARK),
+        oval(316, 446, 66, 34, fill=ADVANCE_DARK),
+        rect(256, 116, 44, 40, STEEL, STEEL_DARK, OUTLINE * 0.75),
+        rounded(256, 88, 92, 36, STEEL, STEEL_DARK, 0.4, OUTLINE * 0.75),
+        rounded(386, 164, 46, 36, STEEL, STEEL_DARK, 0.4, OUTLINE * 0.75, rot=45),
+        oval(256, 288, 318, 318, fill=ADVANCE, line=ADVANCE_DARK),
+        oval(256, 288, 250, 250, fill=SLIDE),
+        *[
+            Line(256, 178, 256, 192, ADVANCE_DARK, OUTLINE * 0.75).turned((256, 288), 30 * i)
+            for i in range(12)
+        ],
+        hand,
+        *eyes(256, 276, 50, 32, look),
+        *mouth(256, 346, 64, say),
+    ]
+    floor = [shadow(256, 470, 300)]
+    if state == "hit":
+        return hit_pose(pose, frame, floor)
+    if state == "die":
+        return die_pose(pose, frame, floor)
+    return floor + pose
+
+
 # Idle runs 16 frames at the game's 0.14 s a frame, so the blink comes
 # every two seconds or so rather than every one.
 FRAMES = {"idle": 16, "walk": 4, "hit": 2, "die": 3, "cheer": 2}
@@ -402,6 +461,8 @@ CAST = {
     "diagram_wizard": (diagram_wizard, ["idle", "hit", "die"]),
     "master_template": (master_template, ["idle", "hit", "die"]),
     "snap_to_grid": (snap_to_grid, ["idle", "hit", "die"]),
+    "embedded_video": (embedded_video, ["idle", "hit", "die"]),
+    "auto_advance": (auto_advance, ["idle", "hit", "die"]),
 }
 
 

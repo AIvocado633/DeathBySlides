@@ -12,7 +12,7 @@ sprites were drawn in; the game itself is not tied to any one editor.
 This document is the contract between the deck and the code.
 
 ![The cast: the presenter, Shrink-to-Fit, the Diagram Wizard, the Master
-Template and Snap to Grid, idle, blinking, hit and beaten](images/cast.png)
+Template, Snap to Grid, Embedded Video and Auto-Advance, idle, blinking, hit and beaten](images/cast.png)
 
 ## Where things live
 
@@ -58,6 +58,8 @@ Which actors use which:
 | Diagram Wizard — one shape, repeated for every node | `diagram_wizard` | `idle`, `hit`, `die` |
 | Master Template — the face on the master thumbnail | `master_template` | `idle`, `hit`, `die` |
 | Snap to Grid — the face in the grid dialog | `snap_to_grid` | `idle`, `hit`, `die` |
+| Embedded Video — the face in the video player | `embedded_video` | `idle`, `hit`, `die` |
+| Auto-Advance | `auto_advance` | `idle`, `hit`, `die` |
 
 ### Directions
 

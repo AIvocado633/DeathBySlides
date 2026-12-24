@@ -118,6 +118,11 @@ void main() {
         'Six features stand between you and the end of the deck.',
       );
       expect(
+        MainMenuPage.footerLine(kLevels.length),
+        startsWith('Eight features'),
+        reason: 'a fresh deck is still counted in words',
+      );
+      expect(
         MainMenuPage.footerLine(1),
         'One feature stands between you and the end of the deck.',
       );

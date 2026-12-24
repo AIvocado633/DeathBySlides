@@ -22,6 +22,8 @@ void main() {
     'diagram_wizard': [ActorState.idle, ActorState.hit, ActorState.die],
     'master_template': [ActorState.idle, ActorState.hit, ActorState.die],
     'snap_to_grid': [ActorState.idle, ActorState.hit, ActorState.die],
+    'embedded_video': [ActorState.idle, ActorState.hit, ActorState.die],
+    'auto_advance': [ActorState.idle, ActorState.hit, ActorState.die],
   };
 
   final framePattern = RegExp(r'^assets/images/(.+_)(\d{3})\.png$');

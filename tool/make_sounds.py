@@ -410,6 +410,76 @@ def legacy_converted() -> np.ndarray:
     return mix(d, (0, crush(pad, 10, 3) * 0.4), (0.4, pad), *sparkle)
 
 
+def video_hit() -> np.ndarray:
+    """The video knocked ahead: a blip of tape at the wrong speed."""
+    d = 0.12
+    return np.sin(sweep(500, 1900, d, 0.7)) * env(d, 0.001, 0.09) + lowpass(noise(d), 3000) * env(d, 0.001, 0.03) * 0.5
+
+
+def video_buffering() -> np.ndarray:
+    """Stalling: the sound winds down, then three dots going round."""
+    d = 0.7
+    wind = np.sin(sweep(700, 90, 0.3, 0.6)) * env(0.3, 0.002, 0.28)
+    dot = np.sin(2 * np.pi * 880 * t_axis(0.05)) * env(0.05, 0.002, 0.04) * 0.6
+    return mix(d, (0, wind), (0.34, dot), (0.45, dot), (0.56, dot))
+
+
+def video_ad() -> np.ndarray:
+    """An ad break: four notes, far too pleased with themselves."""
+    d = 0.8
+    return mix(d, *[(i * 0.11, pluck(f, 0.4, 4)) for i, f in enumerate([hz("G", 5), hz("E", 5), hz("G", 5), hz("C", 6)])])
+
+
+def video_ad_skipped() -> np.ndarray:
+    """The ad cut off: a click, and a zip out of the way."""
+    d = 0.35
+    zip_ = np.sin(sweep(900, 2600, 0.22, 1.4)) * env(0.22, 0.01, 0.2) * 0.6
+    return mix(d, (0, lowpass(noise(0.03), 4000) * env(0.03, 0.0005, 0.02)), (0.04, zip_))
+
+
+def video_ended() -> np.ndarray:
+    """The end: the soundtrack slows to a stop, and the screen clicks off."""
+    d = 1.3
+    t = t_axis(1.0)
+    slow = np.sin(sweep(520, 60, 1.0, 0.8)) + 0.5 * np.sin(1.5 * sweep(520, 60, 1.0, 0.8))
+    wow = slow * (0.7 + 0.3 * np.sin(2 * np.pi * 6 * t)) * env(1.0, 0.01, 1.1)
+    off = lowpass(noise(0.08), 1200) * env(0.08, 0.001, 0.07)
+    return mix(d, (0, wow), (1.05, off))
+
+
+def advance_hit() -> np.ndarray:
+    """A stopwatch tapped: a small metallic tick."""
+    d = 0.1
+    t = t_axis(d)
+    return (np.sin(2 * np.pi * 1700 * t) + 0.5 * np.sin(2 * np.pi * 4100 * t)) * env(d, 0.0005, 0.06)
+
+
+def advance_warning() -> np.ndarray:
+    """A transition coming: tick, tock, tick, tock, getting higher."""
+    d = 1.2
+    parts = [
+        (i * 0.28, np.sin(2 * np.pi * (900 + 160 * i) * t_axis(0.09)) * env(0.09, 0.001, 0.08))
+        for i in range(4)
+    ]
+    return mix(d, *parts)
+
+
+def advance_slide() -> np.ndarray:
+    """The next slide landing: a projector's clunk after a short slide."""
+    d = 0.45
+    slide = lowpass(noise(0.25), np.linspace(600, 4000, int(0.25 * RATE))) * np.linspace(0, 1, int(0.25 * RATE)) * 0.5
+    clunk = np.sin(sweep(260, 90, 0.18)) * env(0.18, 0.001, 0.16)
+    return mix(d, (0, slide), (0.23, clunk))
+
+
+def advance_stopped() -> np.ndarray:
+    """The deck stopped: the ticking slows down, stops, and somebody chimes."""
+    d = 1.5
+    tick = np.sin(2 * np.pi * 1300 * t_axis(0.05)) * env(0.05, 0.0005, 0.04)
+    chime = sum(pluck(f, 0.7, 1.5) for f in chord("C", "maj", 5)) / 4
+    return mix(d, (0, tick), (0.12, tick * 0.9), (0.3, tick * 0.8), (0.55, tick * 0.7), (0.8, chime))
+
+
 # --- Music -------------------------------------------------------------------
 
 NOTE = {n: i for i, n in enumerate("C C# D D# E F F# G G# A A# B".split())}
@@ -574,6 +644,21 @@ def main() -> None:
 
     # Quieter than the rest: it plays under the narration all story long.
     write("key_click.wav", key_click(), peak=0.35)
+
+    # The presentation itself: again appended, for the same reason.
+    on_stage = {
+        "video_hit.wav": video_hit,
+        "video_buffering.wav": video_buffering,
+        "video_ad.wav": video_ad,
+        "video_ad_skipped.wav": video_ad_skipped,
+        "video_ended.wav": video_ended,
+        "advance_hit.wav": advance_hit,
+        "advance_warning.wav": advance_warning,
+        "advance_slide.wav": advance_slide,
+        "advance_stopped.wav": advance_stopped,
+    }
+    for name, build in on_stage.items():
+        write(name, build())
 
 
 if __name__ == "__main__":

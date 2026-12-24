@@ -82,6 +82,33 @@ enum Cue {
   /// The deck converted at last.
   legacyConverted('legacy_converted.wav', length: 1.6, maxVoices: 1),
 
+  /// Embedded Video knocked ten seconds ahead.
+  videoHit('video_hit.wav', length: 0.12, maxVoices: 3),
+
+  /// The video stalling: everything in the air stops.
+  videoBuffering('video_buffering.wav', length: 0.7, maxVoices: 1),
+
+  /// An ad break: a jingle nobody asked for.
+  videoAd('video_ad.wav', length: 0.8, maxVoices: 1),
+
+  /// The ad skipped at last.
+  videoAdSkipped('video_ad_skipped.wav', length: 0.35, maxVoices: 1),
+
+  /// The video played to its end.
+  videoEnded('video_ended.wav', length: 1.3, maxVoices: 1),
+
+  /// Auto-Advance knocked: a tap on a stopwatch.
+  advanceHit('advance_hit.wav', length: 0.1, maxVoices: 3),
+
+  /// A transition announced: it is ticking.
+  advanceWarning('advance_warning.wav', length: 1.2, maxVoices: 1),
+
+  /// The next slide landing.
+  advanceSlide('advance_slide.wav', length: 0.45, maxVoices: 1),
+
+  /// The deck stopped for good.
+  advanceStopped('advance_stopped.wav', length: 1.5, maxVoices: 1),
+
   /// A page's fly-in entrances. Several things fly in at once, so it plays
   /// once per page rather than once per thing.
   whoosh('whoosh.wav', length: 0.42, maxVoices: 1),

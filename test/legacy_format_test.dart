@@ -302,11 +302,7 @@ void main() {
         advance(game, 0.6);
         await game.ready();
         expect(arena.isResolved, isTrue);
-        expect(
-          arena.children.whereType<ResultPanel>(),
-          isEmpty,
-          reason: 'the last slide ends the show instead',
-        );
+        expect(arena.children.whereType<ResultPanel>().single.won, isTrue);
       },
     );
 
