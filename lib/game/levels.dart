@@ -7,6 +7,7 @@ import 'combat/embedded_video_boss.dart';
 import 'combat/laser_pointer_boss.dart';
 import 'combat/legacy_format_boss.dart';
 import 'combat/master_template_boss.dart';
+import 'combat/missing_font_boss.dart';
 import 'combat/presenter_view_boss.dart';
 import 'combat/shared_deck_boss.dart';
 import 'combat/snap_to_grid_boss.dart';
@@ -140,5 +141,13 @@ const List<LevelDefinition> kLevels = [
     winLine: 'The battery is flat. They are looking at you again.',
     lossLine: 'You have been pointed out.',
     buildBoss: LaserPointerBoss.new,
+  ),
+  LevelDefinition(
+    number: 12,
+    boss: 'Missing Font',
+    tagline: 'Not on this computer',
+    winLine: 'Fonts embedded. There was a box for that all along.',
+    lossLine: 'You have been replaced by the nearest match.',
+    buildBoss: MissingFontBoss.new,
   ),
 ];

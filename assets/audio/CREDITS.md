@@ -78,6 +78,14 @@ to their makers and are not used here.
 | `laser_drawing.wav` | The dot circling or underlining | `tool/make_sounds.py` | CC0 1.0 |
 | `laser_burn.wav` | What the laser drew, burning | `tool/make_sounds.py` | CC0 1.0 |
 | `pointer_flat.wav` | Laser Pointer out of battery | `tool/make_sounds.py` | CC0 1.0 |
+| `font_hit.wav` | Missing Font knocked | `tool/make_sounds.py` | CC0 1.0 |
+| `glyph_lost.wav` | A glyph lost | `tool/make_sounds.py` | CC0 1.0 |
+| `line_typed.wav` | A line of text typed | `tool/make_sounds.py` | CC0 1.0 |
+| `font_missing.wav` | The line's font missing | `tool/make_sounds.py` | CC0 1.0 |
+| `font_replaced.wav` | The line set in another font | `tool/make_sounds.py` | CC0 1.0 |
+| `letter_broken.wav` | A letter shot out of a line | `tool/make_sounds.py` | CC0 1.0 |
+| `box_blocked.wav` | A shot stopped by an empty box | `tool/make_sounds.py` | CC0 1.0 |
+| `font_embedded.wav` | Missing Font embedded | `tool/make_sounds.py` | CC0 1.0 |
 | `key_click.wav` | A story caption typing itself out | `tool/make_sounds.py` | CC0 1.0 |
 | `menu_loop.wav` | Menu music: hold music for a template | `tool/make_sounds.py` | CC0 1.0 |
 | `fight_loop.wav` | Fight music: the same template, at a deadline | `tool/make_sounds.py` | CC0 1.0 |

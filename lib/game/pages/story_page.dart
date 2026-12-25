@@ -19,7 +19,7 @@ import 'cutscene_page.dart';
 /// The story between two slides: the same night, a little later each time.
 ///
 /// Scene [after] plays once slide [after] is won, on the way into the next
-/// one. From scene 6 on the presenter is on stage, and scene 11 comes before the
+/// one. From scene 6 on the presenter is on stage, and scene 12 comes before the
 /// end of the show. Each shows the clock moving on, the beaten feature gone, and the
 /// next one turning up.
 class StoryPage extends CutscenePage {
@@ -42,6 +42,7 @@ class StoryPage extends CutscenePage {
     9: (clock: '9:20 AM', opening: '9:20 AM. The deck has stopped.'),
     10: (clock: '9:31 AM', opening: '9:31 AM. The right screen, at last.'),
     11: (clock: '9:42 AM', opening: '9:42 AM. The battery is flat.'),
+    12: (clock: '9:51 AM', opening: '9:51 AM. Every letter is back.'),
   };
 
   static const double sceneLength = 8.5;
@@ -70,6 +71,8 @@ class StoryPage extends CutscenePage {
     Cue.displaysSwapped,
     Cue.laserLocked,
     Cue.laserDrawing,
+    Cue.fontMissing,
+    Cue.fontReplaced,
     Cue.applause,
   ];
 
@@ -112,6 +115,8 @@ class StoryPage extends CutscenePage {
         _presenterViewArrives();
       case 10:
         _laserPointerArrives();
+      case 11:
+        _missingFontArrives();
       default:
         _theEnd();
     }
@@ -375,7 +380,24 @@ class StoryPage extends CutscenePage {
     });
   }
 
-  /// After Laser Pointer: the rest of the talk, and the applause.
+  /// After Laser Pointer: the last slide, in a font that stayed at home.
+  void _missingFontArrives() {
+    final presenter = _onStage(x: kSlideWidth / 2);
+    final wall = _Projection(12)..words = 'THANK YOU';
+    at(0, () => add(wall));
+    at(2.2, () => say('Only the last slide left. Two words.'));
+    at(4, () {
+      game.audio.play(Cue.fontMissing);
+      wall.isFontMissing = true;
+    });
+    at(5.6, () {
+      say('The font had stayed at home.');
+      game.audio.play(Cue.fontReplaced);
+      _interrupt(presenter, 'missing_font', Palette.missingFont);
+    });
+  }
+
+  /// After Missing Font: the rest of the talk, and the applause.
   void _theEnd() {
     final presenter = _onStage(x: kSlideWidth / 2);
     at(2.4, () => say('The presenter does the rest by heart.'));
@@ -467,6 +489,40 @@ class _Projection extends PositionComponent {
   /// Speaker notes shown in place of the slide, once it is the wrong screen.
   List<String> notes = const [];
 
+  /// The one thing on the slide, when it is the last one, and whether it is
+  /// drawn as empty boxes.
+  String words = '';
+  bool isFontMissing = false;
+
+  final Paint _box = Paint()
+    ..color = Palette.ink
+    ..style = PaintingStyle.stroke
+    ..strokeWidth = 3;
+
+  void _paintWords(Canvas canvas) {
+    const pitch = 28.0;
+    final left = (width - words.length * pitch) / 2;
+    for (var i = 0; i < words.length; i++) {
+      final middle = Offset(left + (i + 0.5) * pitch, height / 2);
+      if (words[i] == ' ') {
+        continue;
+      }
+      if (isFontMissing) {
+        canvas.drawRect(
+          Rect.fromCenter(center: middle, width: 18, height: 28),
+          _box,
+        );
+      } else {
+        SlideText.glyph.render(
+          canvas,
+          words[i],
+          Vector2(middle.dx, middle.dy),
+          anchor: Anchor.center,
+        );
+      }
+    }
+  }
+
   /// What a laser pointer is circling, and for how long it has.
   Offset? _pointedAt;
   double _pointedFor = 0;
@@ -510,6 +566,11 @@ class _Projection extends PositionComponent {
 
   @override
   void render(Canvas canvas) {
+    if (words.isNotEmpty) {
+      canvas.drawRect(size.toRect(), _surface);
+      _paintWords(canvas);
+      return;
+    }
     if (notes.isNotEmpty) {
       canvas.drawRect(size.toRect(), _surface);
       for (final (i, line) in notes.indexed) {

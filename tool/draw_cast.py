@@ -61,6 +61,8 @@ STEEL_DARK = "8A90A0"
 NAVY = "1E2638"
 VIDEO = "2E9E5B"
 VIDEO_DARK = "1F6E3F"
+TOFU = "E8CF9A"
+TOFU_DARK = "8F7440"
 LASER = "FF2D3D"
 LASER_DARK = "A31220"
 PRESENTER = "B4D44A"
@@ -538,6 +540,31 @@ def laser_pointer(state, frame):
     return floor + pose
 
 
+def missing_font(state, frame):
+    """The empty box drawn for a letter nobody has, with feelings about it."""
+    look, say = expression(state, frame)
+    pose = [
+        oval(204, 450, 66, 34, fill=TOFU_DARK),
+        oval(308, 450, 66, 34, fill=TOFU_DARK),
+        rect(256, 256, 292, 372, TOFU, TOFU_DARK),
+        rect(256, 256, 226, 306, "F7E9C6", TOFU_DARK, OUTLINE * 0.75),
+        *eyes(256, 226, 52, 36, look),
+        *mouth(256, 308, 68, say),
+        # A serif in each corner: what is left of the letter.
+        *[
+            Line(256 + sx * 96, 256 + sy * 136, 256 + sx * 66, 256 + sy * 136, TOFU_DARK, OUTLINE * 0.75)
+            for sx in (-1, 1)
+            for sy in (-1, 1)
+        ],
+    ]
+    floor = [shadow(256, 472, 290)]
+    if state == "hit":
+        return hit_pose(pose, frame, floor)
+    if state == "die":
+        return moved(die_pose(pose, frame, floor), -[0, 34, 78][frame], 0)
+    return floor + pose
+
+
 # Idle runs 16 frames at the game's 0.14 s a frame, so the blink comes
 # every two seconds or so rather than every one.
 FRAMES = {"idle": 16, "walk": 4, "hit": 2, "die": 3, "cheer": 2}
@@ -553,6 +580,7 @@ CAST = {
     "auto_advance": (auto_advance, ["idle", "hit", "die"]),
     "presenter_view": (presenter_view, ["idle", "hit", "die"]),
     "laser_pointer": (laser_pointer, ["idle", "hit", "die"]),
+    "missing_font": (missing_font, ["idle", "hit", "die"]),
 }
 
 

@@ -22,7 +22,7 @@ enum StrokeKind { point, circle, underline }
 /// What the boss is busy with.
 enum PointerPhase { resting, tracking, drawing }
 
-/// The eleventh and last boss: one red dot, and everybody looks at it.
+/// The eleventh boss: one red dot, and everybody looks at it.
 ///
 /// It throws nothing. It has a single dot, which **chases the player**, stops,
 /// and then draws one of three things a presenter does with a laser pointer:

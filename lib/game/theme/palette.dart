@@ -66,6 +66,7 @@ abstract final class Palette {
   static const sharedDeckDark = Color(0xFF136A91);
   static const presenterView = Color(0xFFB4D44A);
   static const laserPointer = Color(0xFFCFD3DC);
+  static const missingFont = Color(0xFFE8CF9A);
 
   /// The laser itself. Nothing else in the game is this red.
   static const laser = Color(0xFFFF2D3D);

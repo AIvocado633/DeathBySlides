@@ -5,7 +5,6 @@ import 'package:death_by_slides/game/combat/projectiles.dart';
 import 'package:death_by_slides/game/components/player.dart';
 import 'package:death_by_slides/game/components/result_panel.dart';
 import 'package:death_by_slides/game/death_by_slides_game.dart';
-import 'package:death_by_slides/game/levels.dart';
 import 'package:death_by_slides/game/pages/arena_page.dart';
 import 'package:flame/components.dart';
 import 'package:flame_test/flame_test.dart';
@@ -60,10 +59,6 @@ Iterable<Vector2> _spots(Vector2 arena, double step) sync* {
 }
 
 void main() {
-  test('it is the last slide of the deck', () {
-    expect(kLevels.last.number, _level);
-  });
-
   test('one stroke burns for less than the grace window', () {
     expect(LaserStroke.burnTime, lessThan(Player.invulnerableFor));
   });
@@ -251,7 +246,7 @@ void main() {
     );
 
     testWithGame<DeathBySlidesGame>(
-      'flat: the light goes out at once, and the show ends',
+      'flat: the light goes out at once, and the slide is won',
       _game,
       (game) async {
         final (arena, boss) = await _open(game);
@@ -267,7 +262,7 @@ void main() {
         await game.ready();
         expect(arena.isResolved, isTrue);
         expect(arena.player.health.current, full);
-        expect(arena.children.whereType<ResultPanel>(), isEmpty);
+        expect(arena.children.whereType<ResultPanel>().single.won, isTrue);
       },
     );
   });

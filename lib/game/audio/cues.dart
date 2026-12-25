@@ -166,6 +166,30 @@ enum Cue {
   /// Laser Pointer out of battery.
   pointerFlat('pointer_flat.wav', length: 1.5, maxVoices: 1),
 
+  /// Missing Font knocked.
+  fontHit('font_hit.wav', length: 0.12, maxVoices: 3),
+
+  /// One glyph fewer.
+  glyphLost('glyph_lost.wav', length: 0.35, maxVoices: 1),
+
+  /// A line of text being typed.
+  lineTyped('line_typed.wav', length: 1, maxVoices: 1),
+
+  /// The line's font turned out to be missing.
+  fontMissing('font_missing.wav', length: 0.6, maxVoices: 1),
+
+  /// Another font found, and the line set in it.
+  fontReplaced('font_replaced.wav', length: 0.4, maxVoices: 1),
+
+  /// A letter shot out of a line.
+  letterBroken('letter_broken.wav', length: 0.18, maxVoices: 3),
+
+  /// A shot stopped by an empty box.
+  boxBlocked('box_blocked.wav', length: 0.14, maxVoices: 2),
+
+  /// Missing Font embedded for good.
+  fontEmbedded('font_embedded.wav', length: 1.6, maxVoices: 1),
+
   /// A page's fly-in entrances. Several things fly in at once, so it plays
   /// once per page rather than once per thing.
   whoosh('whoosh.wav', length: 0.42, maxVoices: 1),

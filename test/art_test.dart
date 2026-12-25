@@ -27,6 +27,7 @@ void main() {
     'auto_advance': [ActorState.idle, ActorState.hit, ActorState.die],
     'presenter_view': [ActorState.idle, ActorState.hit, ActorState.die],
     'laser_pointer': [ActorState.idle, ActorState.hit, ActorState.die],
+    'missing_font': [ActorState.idle, ActorState.hit, ActorState.die],
   };
 
   final framePattern = RegExp(r'^assets/images/(.+_)(\d{3})\.png$');
