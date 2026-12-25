@@ -22,6 +22,11 @@ abstract final class Palette {
   static const brandWash = Color(0x140E7C7B);
   static const brandWashStrong = Color(0x290E7C7B);
 
+  /// The player's shots: the brand, bright enough to follow on a dark board.
+  /// The outline is for the boards that are not.
+  static const playerShot = Color(0xFF7DF0E4);
+  static const playerShotEdge = Color(0xFF0A3F40);
+
   /// Warm yellow, for whatever the chrome is pointing at.
   static const highlight = Color(0xFFF4B942);
 

@@ -408,7 +408,7 @@ about *whose* things are.
   gets in until the editor lets go. At most two parts are taken at once and
   never corner to corner; a test holds every pair to leaving a full-size player
   a way out from anywhere.
-- **Its health is the people in the file**, `9 editors`, three hits
+- **Its health is the people in the file**, `9 editors`, four hits
   each. They leave by name.
 
 Aim assist only bends towards the original.

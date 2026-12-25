@@ -62,7 +62,7 @@ class SharedDeckBoss extends Boss with BulletTarget {
 
   final math.Random _random;
 
-  static const int hitsPerEditor = 3;
+  static const int hitsPerEditor = 4;
 
   /// How many places there are for a file, and how high they hang.
   static const int slotCount = 4;

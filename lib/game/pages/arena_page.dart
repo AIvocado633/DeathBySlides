@@ -1,3 +1,4 @@
+import 'dart:math' as math;
 import 'dart:async';
 import 'dart:ui';
 
@@ -151,12 +152,7 @@ class ArenaPage extends SlidePage {
     floor.addAll([boss, player, clock = FightClock()]);
 
     await addAll([
-      TextComponent(
-        text: 'Slide ${level.number} · ${level.boss}',
-        textRenderer: SlideText.showHeading,
-        position: Vector2(kSlideWidth / 2, 80),
-        anchor: Anchor.center,
-      )..flyIn(delay: 0.05),
+      _heading()..flyIn(delay: 0.05),
       // Said once, quietly: the fight is the same slide either way.
       if (PepTalk.current.isOn)
         TextComponent(
@@ -209,6 +205,22 @@ class ArenaPage extends SlidePage {
         onSelected: () => pause(focusOnLeaving: true),
       ),
     ]);
+  }
+
+  /// Where the buttons beside the heading start, and the room left before.
+  static const double _pauseLeft = kSlideWidth - kSlideMargin - 162 - 120;
+  static const double _headingGap = 32;
+
+  /// The slide's title: centred, or as near to it as a long one can be
+  /// without crowding the buttons.
+  TextComponent _heading() {
+    final heading = TextComponent(
+      text: 'Slide ${level.number} · ${level.boss}',
+      textRenderer: SlideText.showHeading,
+      anchor: Anchor.center,
+    );
+    final furthest = _pauseLeft - _headingGap - heading.width / 2;
+    return heading..position.setValues(math.min(kSlideWidth / 2, furthest), 80);
   }
 
   String get _playerReadout =>

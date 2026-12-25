@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:death_by_slides/game/components/chip_button.dart';
 import 'package:death_by_slides/game/death_by_slides_game.dart';
 import 'package:death_by_slides/game/levels.dart';
 import 'package:death_by_slides/game/pages/light_table_page.dart';
@@ -75,6 +76,20 @@ void main() {
         final text = arena.children.whereType<TextComponent>().singleWhere(
           (component) => component.text == arena.boss.readout,
         );
+        final title = arena.children.whereType<TextComponent>().singleWhere(
+          (component) => component.text.startsWith('Slide ${level.number} '),
+        );
+        final pause = arena.children.whereType<ChipButton>().singleWhere(
+          (chip) => chip.label == 'Pause',
+        );
+        // Flown in by now, so both are where they stay.
+        advance(game, 1.5);
+        expect(
+          title.toRect().right,
+          lessThan(pause.toRect().left - 24),
+          reason: 'the title crowds the Pause button',
+        );
+
         final edge = arena.floor.toRect().right;
         for (final readout in [text.text, ...?_later[level.number]]) {
           text.text = readout;
