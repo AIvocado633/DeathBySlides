@@ -67,15 +67,23 @@ class BuildStep {
 /// The queue plays from the top and starts again when it runs out, until it
 /// has been emptied:
 ///
-/// * [Trigger.withLast] starts the moment the step before it starts.
 /// * [Trigger.afterLast] waits until nothing is running, and [gap] more.
-/// * [Trigger.onClick] waits for a click, and one click starts one step.
+/// * [Trigger.onClick] waits for the same, and then for a click as well.
+/// * [Trigger.withLast] starts the moment the step before it starts. With no
+///   such step -- it was deleted, or already has company -- it waits like an
+///   After Last step.
+///
+/// So however the queue is shuffled and shot to pieces, and however often the
+/// player clicks, no more than [together] steps ever play at once.
 class BuildQueue {
-  BuildQueue(Iterable<BuildStep> steps, {this.gap = 0.5, double startDelay = 1})
+  BuildQueue(Iterable<BuildStep> steps, {this.gap = 0.8, double startDelay = 1})
     : _steps = [...steps],
       _idle = gap - startDelay;
 
-  /// Seconds of quiet an After Last step waits for.
+  /// How many steps can play at once: one, and one With Last.
+  static const int together = 2;
+
+  /// Seconds of quiet a step waits for, unless it plays With Last.
   final double gap;
 
   final List<BuildStep> _steps;
@@ -118,20 +126,20 @@ class BuildQueue {
     }
 
     final started = <BuildStep>[];
-    var click = clicked;
     while (_steps.isNotEmpty) {
       final step = _steps[_cursor];
+      final isQuiet = _running.isEmpty && _idle >= gap;
       final ready = switch (step.trigger) {
-        Trigger.withLast => true,
-        Trigger.afterLast => _running.isEmpty && _idle >= gap,
-        Trigger.onClick => click,
+        // Only with a step that started just now, or a queue with nothing
+        // but these left would start one every frame.
+        Trigger.withLast =>
+          isQuiet || (started.isNotEmpty && started.length < together),
+        Trigger.afterLast => isQuiet,
+        Trigger.onClick => isQuiet && clicked,
       };
       // Never more than one lap in one go, however the triggers line up.
       if (!ready || started.length >= _steps.length) {
         break;
-      }
-      if (step.trigger == Trigger.onClick) {
-        click = false;
       }
       _running[step] = step.effect.duration;
       _idle = 0;
@@ -173,14 +181,14 @@ class BuildQueue {
       (BuildEffect.bounce, Trigger.afterLast),
       (BuildEffect.pulse, Trigger.onClick),
       (BuildEffect.wipe, Trigger.afterLast),
-      (BuildEffect.wobble, Trigger.withLast),
+      (BuildEffect.wobble, Trigger.afterLast),
       (BuildEffect.flyIn, Trigger.afterLast),
       (BuildEffect.spin, Trigger.onClick),
       (BuildEffect.pulse, Trigger.withLast),
       (BuildEffect.bounce, Trigger.afterLast),
       (BuildEffect.wobble, Trigger.onClick),
       (BuildEffect.wipe, Trigger.afterLast),
-      (BuildEffect.flyIn, Trigger.withLast),
+      (BuildEffect.flyIn, Trigger.afterLast),
       (BuildEffect.pulse, Trigger.afterLast),
       (BuildEffect.spin, Trigger.onClick),
       (BuildEffect.bounce, Trigger.withLast),
