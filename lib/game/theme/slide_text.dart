@@ -228,6 +228,15 @@ abstract final class SlideText {
 
   /// What a hit cost, floating off whatever was hit. Takes its colour from
   /// the side of the fight that paid it.
+  /// The letters Missing Font writes and throws, on their own light tiles.
+  static final glyph = TextPaint(
+    style: _style(size: 32, weight: FontWeight.w800),
+  );
+
+  static final glyphSmall = TextPaint(
+    style: _style(size: 22, weight: FontWeight.w800),
+  );
+
   static TextPaint damage(Color colour) =>
       TextPaint(style: _style(size: 20, weight: FontWeight.w700, color: colour));
 }

@@ -619,6 +619,65 @@ def pointer_flat() -> np.ndarray:
     return mix(d, (0, down), *final)
 
 
+def font_hit() -> np.ndarray:
+    """Missing Font knocked: a dull, empty box."""
+    d = 0.12
+    t = t_axis(d)
+    return (np.sin(2 * np.pi * 210 * t) + 0.4 * np.sin(2 * np.pi * 530 * t)) * env(d, 0.001, 0.09)
+
+
+def glyph_lost() -> np.ndarray:
+    """A glyph dropping out of the case: a tick, and a small metal bounce."""
+    d = 0.35
+    parts = []
+    for start, level in ((0, 1.0), (0.12, 0.6), (0.2, 0.3)):
+        t = t_axis(0.1)
+        parts.append((start, np.sin(2 * np.pi * 1420 * t) * env(0.1, 0.0005, 0.08) * level))
+    return mix(d, *parts)
+
+
+def line_typed() -> np.ndarray:
+    """A line typed at speed, and the carriage coming back."""
+    d = 1.0
+    keys = [(i * 0.066, highpass(noise(0.03), 900 + 120 * (i % 4)) * env(0.03, 0.0005, 0.03)) for i in range(13)]
+    return mix(d, *keys, (0.87, pluck(hz("C", 6), 0.12)))
+
+
+def font_missing() -> np.ndarray:
+    """Not found: two notes that expected a third."""
+    return mix(0.6, (0, pluck(hz("D", 5), 0.24, 2)), (0.2, pluck(hz("G", 4) * 1.03, 0.38, 4)))
+
+
+def font_replaced() -> np.ndarray:
+    """Another font: a row of letters clacking into place."""
+    d = 0.4
+    clacks = [(i * 0.035, highpass(noise(0.025), 1300) * env(0.025, 0.0005, 0.025) * (0.5 + i * 0.07)) for i in range(7)]
+    thump = np.sin(sweep(260, 90, 0.12)) * env(0.12, 0.001, 0.1)
+    return mix(d, *clacks, (0.25, thump))
+
+
+def letter_broken() -> np.ndarray:
+    """A letter shot out of its word: a dry snap."""
+    d = 0.18
+    snap = highpass(noise(0.05), 1800) * env(0.05, 0.0005, 0.04)
+    return mix(d, (0, snap), (0.01, np.sin(sweep(900, 420, 0.14)) * env(0.14, 0.001, 0.1) * 0.6))
+
+
+def box_blocked() -> np.ndarray:
+    """A shot stopped by an empty box: a clunk that gives nothing."""
+    d = 0.14
+    t = t_axis(d)
+    return (np.sin(2 * np.pi * 150 * t) + 0.5 * np.sin(2 * np.pi * 317 * t)) * env(d, 0.0008, 0.1)
+
+
+def font_embedded() -> np.ndarray:
+    """Embedded: every letter back in its place, and the last chord of the deck."""
+    d = 1.6
+    climb = [(i * 0.07, pluck(hz(n, 5), 0.2) * 0.7) for i, n in enumerate(("C", "D", "E", "G"))]
+    final = [(0.36 + i * 0.05, pluck(f, 1.1, 1.5) * 0.6) for i, f in enumerate(chord("C", "maj", 4) + chord("C", "maj", 5)[1:])]
+    return mix(d, *climb, *final)
+
+
 # --- Music -------------------------------------------------------------------
 
 NOTE = {n: i for i, n in enumerate("C C# D D# E F F# G G# A A# B".split())}
@@ -814,6 +873,14 @@ def main() -> None:
         "laser_drawing.wav": laser_drawing,
         "laser_burn.wav": laser_burn,
         "pointer_flat.wav": pointer_flat,
+        "font_hit.wav": font_hit,
+        "glyph_lost.wav": glyph_lost,
+        "line_typed.wav": line_typed,
+        "font_missing.wav": font_missing,
+        "font_replaced.wav": font_replaced,
+        "letter_broken.wav": letter_broken,
+        "box_blocked.wav": box_blocked,
+        "font_embedded.wav": font_embedded,
     }
     for name, build in on_stage.items():
         write(name, build())

@@ -7,7 +7,7 @@ defeated you.
 
 Each level is a slide. Each boss is a feature — Shrink-to-Fit, the Diagram
 Wizard, the Master Template, the Build Order, Snap to Grid, the Legacy Format,
-and then, live on stage, Embedded Video, Shared Deck, Auto-Advance, Presenter View and Laser Pointer. You fight them from a top-down
+and then, live on stage, Embedded Video, Shared Deck, Auto-Advance, Presenter View, Laser Pointer and Missing Font. You fight them from a top-down
 view inside the slide, with a character built out of autoshapes.
 
 The game takes place inside a made-up slide editor with a look of its own —
@@ -21,15 +21,15 @@ Built with Flutter and the [Flame](https://flame-engine.org) engine.
 
 ## Status
 
-All eleven slides are playable end to end.
+All twelve slides are playable end to end.
 
 - **Start menu** — a title slide in the editor's normal view, with toolbar,
   status bar, dashed placeholders and staggered fly-in entrances.
-- **Light Table** — level select, showing all eleven slides (see *Progression*
+- **Light Table** — level select, showing all twelve slides (see *Progression*
   below).
-- **Slide show** — eleven fights: Shrink-to-Fit, the Diagram Wizard, the Master
+- **Slide show** — twelve fights: Shrink-to-Fit, the Diagram Wizard, the Master
   Template, the Build Order, Snap to Grid, the Legacy Format, Embedded Video,
-  Shared Deck, Auto-Advance, Presenter View and Laser Pointer, with twin-stick controls (see below).
+  Shared Deck, Auto-Advance, Presenter View, Laser Pointer and Missing Font, with twin-stick controls (see below).
 - **Tweaks** — settings for controls, motion and sound, and **Pep Talk**, the
   optional assists (see below).
 - **Sound** — effects for every shot, hit and win, and music for menus and
@@ -53,17 +53,18 @@ slide, a scene of about eight seconds plays. The clock moves on, the beaten
 feature is gone, and the next one turns up: the Design Ideas dialog with only
 one button, a theme applied to every slide, one animation that came with
 sixteen friends, a box that won't stay put, and a save dialog from 2003. Slide 6
-leads into 8:59 AM, with the presenter walking on stage, and the last five
+leads into 8:59 AM, with the presenter walking on stage, and the last six
 slides are fought during the presentation itself: a video that worked at home,
 a link that somebody shared, a deck that moves on without being asked,
-speaker notes on the wrong screen, and a red dot nobody can look away from. The last win leads into the
+speaker notes on the wrong screen, a red dot nobody can look away from,
+and a last slide whose font stayed at home. The last win leads into the
 presenter finishing by heart, before the end of the show.
 
 Each scene plays once, whether you go on with *Next Slide* or from the light
 table. Retrying a slide never plays one. *Skip* works as it does in the intro.
 *The Night Before* replays the intro and then every scene seen so far.
 
-![The eleven scenes between slides](docs/images/story.png)
+![The twelve scenes between slides](docs/images/story.png)
 
 ### Progression
 
@@ -81,7 +82,7 @@ device. Any slide you have opened can be replayed.
 - **Winning the last slide** ends the show the way every slide show ends: a
   black screen reading *End of slide show, click to exit.*, with the credits
   in its speaker notes. Any tap, key or button goes back to the title slide,
-  which now knows the deck is done — the status bar reads *Slide 11 of 11 ·
+  which now knows the deck is done — the status bar reads *Slide 12 of 12 ·
   Presented*, nothing stands between you and the end of the deck, and the
   presenter is, for once, pleased with itself. Being done is just every slide
   won, so it is saved with the wins, and every slide can still be replayed.
@@ -484,12 +485,34 @@ even after a fifth of a second to react.
 
 ![Laser Pointer, with the beam about to bounce](docs/images/fight-laser-pointer.png)
 
+### Slide 12 — Missing Font
+
+The empty box that is drawn where a letter should be. It fights with **text**:
+a line of three words is typed across the top, wall to wall, and falls. The
+only way past is through **the spaces between the words**.
+
+- **Half way there the font is missing.** The line stops, *Font missing. Using
+  Narrow Escape.*, and every letter gets a new width. The spaces end up
+  somewhere else, marked before the line moves on.
+- **Letters can be shot out** of a line, which widens a space or opens a new
+  one. **Empty boxes cannot.** The substitute font lacks a third of the
+  letters, and two thirds from half its health on.
+- **Between lines it throws** single characters, never while a line is falling.
+  One line costs one hit at most, however long it takes to pass.
+- **Its health is the glyphs it still has**, `12 glyphs`, four hits each.
+
+A `LineLayout` is only where the two spaces are; the words fill what is left.
+So the tests can walk a full-size player out from under any font change, from
+all over the arena and with a quarter of a second to react.
+
+![Missing Font, with the new spaces marked](docs/images/fight-missing-font.png)
+
 ### How a hit feels
 
 A hit is never just a number going down. Whatever was hit flashes and squashes,
 the board shakes when the player takes one, and what the hit cost floats off it
 in that side's own units — `−6 pt` off Shrink-to-Fit, `−1 shape` off the Diagram Wizard, `−1 layout` off the Master Template, `−1 effect` off the Build Order, `−0.25 cm` off Snap to Grid, `Saved as 2007` off the Legacy Format,
-`−0:10` off Embedded Video, `Tapir left` off Shared Deck, `−1 slide` off Auto-Advance, `−1 note` off Presenter View, `−10% power` off Laser Pointer, `−13%`
+`−0:10` off Embedded Video, `Tapir left` off Shared Deck, `−1 slide` off Auto-Advance, `−1 note` off Presenter View, `−10% power` off Laser Pointer, `−1 glyph` off Missing Font, `−13%`
 off the player. Health is never a bar in this game, so the numbers say what the
 readouts say.
 
@@ -584,7 +607,7 @@ lib/
   game/
     death_by_slides_game.dart  FlameGame + RouterComponent; one route per screen
     routes.dart              Route names
-    levels.dart              The eleven slides, and the boss each one builds
+    levels.dart              The twelve slides, and the boss each one builds
     combat/impact.dart       Hit flashes, shakes and damage numbers, in one place
     deck.dart                Which slides are open, given what has been won
     slide/
