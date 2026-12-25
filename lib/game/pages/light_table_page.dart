@@ -19,15 +19,15 @@ import '../theme/slide_text.dart';
 
 /// Level select, dressed as the editor's light table: every slide at once.
 class LightTablePage extends SlidePage {
-  static const double _thumbWidth = 208;
-  static const double _thumbHeight = 117;
+  static const double _thumbWidth = 170;
+  static const double _thumbHeight = 96;
   static const double _gapX = 20;
 
   /// Room for a row's two caption lines and the next row's slide numbers,
   /// which sit above their thumbnails.
   static const double _gapY = 106;
-  static const int _columns = 5;
-  static const double _gridTop = 200;
+  static const int _columns = 6;
+  static const double _gridTop = 212;
 
   @override
   Future<void> onLoad() async {

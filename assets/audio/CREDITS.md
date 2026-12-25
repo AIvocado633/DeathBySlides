@@ -72,6 +72,12 @@ to their makers and are not used here.
 | `swap_warning.wav` | The displays about to swap | `tool/make_sounds.py` | CC0 1.0 |
 | `displays_swapped.wav` | The displays swapped | `tool/make_sounds.py` | CC0 1.0 |
 | `presenter_closed.wav` | Presenter View closed | `tool/make_sounds.py` | CC0 1.0 |
+| `pointer_hit.wav` | Laser Pointer knocked | `tool/make_sounds.py` | CC0 1.0 |
+| `battery_drained.wav` | Ten percent of the battery gone | `tool/make_sounds.py` | CC0 1.0 |
+| `laser_locked.wav` | The beam about to burn | `tool/make_sounds.py` | CC0 1.0 |
+| `laser_drawing.wav` | The dot circling or underlining | `tool/make_sounds.py` | CC0 1.0 |
+| `laser_burn.wav` | What the laser drew, burning | `tool/make_sounds.py` | CC0 1.0 |
+| `pointer_flat.wav` | Laser Pointer out of battery | `tool/make_sounds.py` | CC0 1.0 |
 | `key_click.wav` | A story caption typing itself out | `tool/make_sounds.py` | CC0 1.0 |
 | `menu_loop.wav` | Menu music: hold music for a template | `tool/make_sounds.py` | CC0 1.0 |
 | `fight_loop.wav` | Fight music: the same template, at a deadline | `tool/make_sounds.py` | CC0 1.0 |

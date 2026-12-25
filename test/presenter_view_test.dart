@@ -3,7 +3,6 @@ import 'package:death_by_slides/game/combat/projectiles.dart';
 import 'package:death_by_slides/game/components/player.dart';
 import 'package:death_by_slides/game/components/result_panel.dart';
 import 'package:death_by_slides/game/death_by_slides_game.dart';
-import 'package:death_by_slides/game/levels.dart';
 import 'package:death_by_slides/game/pages/arena_page.dart';
 import 'package:flame/components.dart';
 import 'package:flame_test/flame_test.dart';
@@ -38,10 +37,6 @@ Future<void> _swap(DeathBySlidesGame game, PresenterViewBoss boss) async {
 }
 
 void main() {
-  test('it is the last slide of the deck', () {
-    expect(kLevels.last.number, _level);
-  });
-
   test('throws slower than the grace window', () {
     expect(
       PresenterViewBoss.fireInterval,
@@ -227,7 +222,7 @@ void main() {
     );
 
     testWithGame<DeathBySlidesGame>(
-      'closed: the image goes, shots are the player’s own, the show ends',
+      'closed: the image goes, shots are the player’s own, the slide is won',
       _game,
       (game) async {
         final (arena, boss) = await _open(game);
@@ -239,7 +234,7 @@ void main() {
         advance(game, 0.6);
         await game.ready();
         expect(arena.isResolved, isTrue);
-        expect(arena.children.whereType<ResultPanel>(), isEmpty);
+        expect(arena.children.whereType<ResultPanel>().single.won, isTrue);
       },
     );
   });
