@@ -290,12 +290,13 @@ a curving stream.
 The triggers mean what they say:
 
 - **After Last** plays once everything before it has finished.
-- **With Last** plays alongside the step before it.
-- **On Click** plays when you click — and **every bullet point you fire is a
-  click**. Hold the aim down and you set off every On Click attack in the
-  queue.
+- **With Last** plays alongside the step before it. No more than two ever play
+  at once, however the queue ends up.
+- **On Click** waits its turn, and then for a click — and **every bullet point
+  you fire is a click**. Hold your fire and it never comes; hold the aim down
+  and you set off every one.
 
-Its health is the list: 17 steps (`17 animations`), each with a numbered tag
+Its health is the list: 17 steps (`17 effects`), each with a numbered tag
 floating over the arena that shows where it stands in the queue. Two hits on a
 tag delete its step. Every three deletions the queue reorders itself, so the
 list you have been reading changes under you. Emptied, it is beaten; beaten
@@ -408,7 +409,7 @@ about *whose* things are.
   gets in until the editor lets go. At most two parts are taken at once and
   never corner to corner; a test holds every pair to leaving a full-size player
   a way out from anywhere.
-- **Its health is the people in the file**, `9 editors`, three hits
+- **Its health is the people in the file**, `9 editors`, four hits
   each. They leave by name.
 
 Aim assist only bends towards the original.

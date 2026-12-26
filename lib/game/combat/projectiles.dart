@@ -173,7 +173,16 @@ class BulletPoint extends Projectile {
   static const double assistTurnRate = math.pi / 2;
   static const double assistCone = math.pi / 6;
 
-  final Paint _paint = Paint()..color = Palette.brand;
+  final Paint _fill = Paint()..color = Palette.playerShot;
+  final Paint _edge = Paint()
+    ..color = Palette.playerShotEdge
+    ..style = PaintingStyle.stroke
+    ..strokeWidth = 2
+    ..strokeJoin = StrokeJoin.round;
+  late final Path _shape = trianglePath(
+    Offset(width / 2, height / 2),
+    width,
+  );
 
   @override
   void update(double dt) {
@@ -219,7 +228,9 @@ class BulletPoint extends Projectile {
 
   @override
   void render(Canvas canvas) {
-    canvas.drawPath(trianglePath(Offset(width / 2, height / 2), width), _paint);
+    canvas
+      ..drawPath(_shape, _fill)
+      ..drawPath(_shape, _edge);
   }
 }
 

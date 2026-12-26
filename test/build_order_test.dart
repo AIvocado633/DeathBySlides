@@ -50,12 +50,63 @@ void main() {
       final queue = _queue([
         _step(1, BuildEffect.pulse, Trigger.afterLast),
         _step(2, BuildEffect.spin, Trigger.withLast),
-        _step(3, BuildEffect.wipe, Trigger.withLast),
-        _step(4, BuildEffect.bounce, Trigger.afterLast),
+        _step(3, BuildEffect.bounce, Trigger.afterLast),
       ]);
 
-      expect(_ids(queue.update(0.5)), [1, 2, 3]);
-      expect(queue.running, hasLength(3));
+      expect(_ids(queue.update(0.5)), [1, 2]);
+      expect(queue.running, hasLength(2));
+    });
+
+    test('a second With Last waits: no more than two play together', () {
+      final queue = _queue([
+        _step(1, BuildEffect.pulse, Trigger.afterLast),
+        _step(2, BuildEffect.pulse, Trigger.withLast),
+        _step(3, BuildEffect.wipe, Trigger.withLast),
+      ]);
+
+      expect(_ids(queue.update(0.5)), [1, 2]);
+      final pulse = BuildEffect.pulse.duration;
+      expect(queue.update(pulse - 0.1), isEmpty, reason: 'still playing');
+      expect(queue.update(0.2), isEmpty, reason: 'finished, but no gap yet');
+      expect(_ids(queue.update(0.5)), [3]);
+    });
+
+    test('With Last steps left on their own do not start every frame', () {
+      for (final count in [1, 2, 3]) {
+        final queue = _queue([
+          for (var id = 1; id <= count; id++)
+            _step(id, BuildEffect.pulse, Trigger.withLast),
+        ]);
+        var started = 0;
+        for (var frame = 0; frame < 600; frame++) {
+          started += queue.update(1 / 60, clicked: true).length;
+        }
+        // Ten seconds, a pulse and a gap at a time, two steps at most.
+        final rounds = 10 / (BuildEffect.pulse.duration + queue.gap);
+        expect(started, greaterThan(0));
+        expect(started, lessThanOrEqualTo(rounds.ceil() * 2));
+      }
+    });
+
+    test('holding fire never stacks up attacks, whatever is deleted', () {
+      for (var seed = 0; seed < 40; seed++) {
+        final random = math.Random(seed);
+        final queue = BuildQueue(BuildQueue.opening());
+        for (var frame = 0; !queue.isEmpty; frame++) {
+          queue.update(1 / 60, clicked: true);
+          expect(
+            queue.running.length,
+            lessThanOrEqualTo(BuildQueue.together),
+            reason: 'seed $seed, ${queue.steps}',
+          );
+          if (frame % 50 == 49) {
+            queue.remove(queue.steps[random.nextInt(queue.length)].id);
+          }
+          if (frame % 150 == 149) {
+            queue.reorder(random);
+          }
+        }
+      }
     });
 
     test('On Click starts on a click, and only then', () {
@@ -68,7 +119,10 @@ void main() {
       expect(queue.update(10), isEmpty, reason: 'nobody clicked');
       expect(_ids(queue.update(0.1, clicked: true)), [1, 2]);
       expect(queue.update(0.1), isEmpty);
-      // One click starts one On Click step, even with another waiting.
+      // A click while something plays is lost, not saved up.
+      expect(queue.update(0.1, clicked: true), isEmpty);
+      expect(queue.update(BuildEffect.spin.duration), isEmpty);
+      expect(queue.update(0.5), isEmpty);
       expect(_ids(queue.update(0.1, clicked: true)), [3]);
     });
 
@@ -87,9 +141,12 @@ void main() {
         _step(1, BuildEffect.pulse, Trigger.onClick),
         _step(2, BuildEffect.spin, Trigger.onClick),
       ]);
-      expect(_ids(queue.update(0.1, clicked: true)), [1]);
-      expect(_ids(queue.update(0.1, clicked: true)), [2]);
-      expect(_ids(queue.update(0.1, clicked: true)), [1]);
+      for (final id in [1, 2, 1]) {
+        queue
+          ..update(BuildEffect.spin.duration)
+          ..update(0.5);
+        expect(_ids(queue.update(0.1, clicked: true)), [id]);
+      }
     });
 
     test('deleting a step takes it out, and the next one still comes next', () {

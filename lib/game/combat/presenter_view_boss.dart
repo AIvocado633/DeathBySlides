@@ -62,7 +62,7 @@ class PresenterViewBoss extends Boss with BulletTarget {
 
   /// Seconds between throws. Longer than the player's grace window, as for
   /// every boss.
-  static const double fireInterval = 1.3;
+  static const double fireInterval = 1.1;
 
   /// How many throws come before the notes.
   static const int throwsPerRound = 2;
@@ -636,7 +636,7 @@ class NotePage extends EnemyShot {
   NotePage({required super.position, required super.velocity})
     : super(size: 26);
 
-  static const double speed = 235;
+  static const double speed = 270;
 
   /// How fast the notes scroll down.
   static const double scrollSpeed = 230;

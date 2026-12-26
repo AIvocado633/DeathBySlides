@@ -30,7 +30,7 @@ Color _starColour(EffectKind kind) => switch (kind) {
 /// The Build Order docks beside the arena and lists the attacks to come, in
 /// order, each with a trigger ([BuildQueue] has the rules). On Click is the
 /// catch: **every bullet point fired is a click**, so holding the aim down
-/// sets off every On Click attack in the queue. The other fights reward
+/// sets off every On Click attack as soon as its turn comes. The other fights reward
 /// shooting all the time; this one rewards reading the queue and choosing
 /// when.
 ///

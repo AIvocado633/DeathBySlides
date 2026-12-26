@@ -311,6 +311,17 @@ abstract class LaserStroke extends Component with ParentIsA<ArenaFloor> {
     }
   }
 
+  /// Cut off at the edge of the board, like the light of a real one at the
+  /// edge of the screen.
+  @override
+  void renderTree(Canvas canvas) {
+    canvas
+      ..save()
+      ..clipRect(parent.size.toRect());
+    super.renderTree(canvas);
+    canvas.restore();
+  }
+
   static const Color _red = Palette.laser;
 
   final Paint _areaWarning = Paint()..color = _red.withValues(alpha: 0.14);
@@ -499,6 +510,9 @@ class _LaserDot extends Component with ParentIsA<ArenaFloor> {
 
   final LaserPointerBoss boss;
 
+  /// How big it is, glow and all.
+  static const double _reach = 16;
+
   final Paint _thread = Paint()
     ..color = Palette.laser.withValues(alpha: 0.3)
     ..strokeWidth = 2;
@@ -508,10 +522,14 @@ class _LaserDot extends Component with ParentIsA<ArenaFloor> {
 
   @override
   void render(Canvas canvas) {
-    final at = boss.dot.toOffset();
+    // Kept on the board, along whose edge a circle may take it.
+    final at = Offset(
+      boss.dot.x.clamp(_reach, parent.size.x - _reach),
+      boss.dot.y.clamp(_reach, parent.size.y - _reach),
+    );
     canvas
       ..drawLine(boss.lens.toOffset(), at, _thread)
-      ..drawCircle(at, 16, _glow)
+      ..drawCircle(at, _reach, _glow)
       ..drawCircle(at, 9, _dot)
       ..drawCircle(at, 4, _centre);
   }
